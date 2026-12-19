@@ -199,9 +199,9 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .cam .prompter .l{font-size:21px;font-weight:800;line-height:1.35;margin-top:4px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .cam .prompter .s{font-size:13px;opacity:.9;margin-top:6px;background:rgba(255,255,255,.14);display:inline-block;padding:5px 10px;border-radius:10px}
 .cam .cbot{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:20px 20px calc(24px + var(--safe-b));display:flex;align-items:center;justify-content:space-between;background:linear-gradient(transparent,rgba(0,0,0,.6))}
-.rec{width:78px;height:78px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;position:relative}
-.rec i{width:58px;height:58px;border-radius:50%;background:#ff3b6b;transition:.2s}
-.rec.on i{width:28px;height:28px;border-radius:8px}
+.cam .rec{width:78px;height:78px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;position:relative}
+.cam .rec i{width:58px;height:58px;border-radius:50%;background:#ff3b6b;transition:.2s}
+.cam .rec.on i{width:28px;height:28px;border-radius:8px}
 .cam .cbtn{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px;color:#fff;font-weight:700}
 .cam .count{position:absolute;inset:0;display:grid;place-items:center;font-size:120px;font-weight:900;z-index:3;text-shadow:0 4px 30px rgba(0,0,0,.5);pointer-events:none}
 .cam .bar{position:absolute;top:0;left:0;height:4px;background:var(--pink);z-index:4}
@@ -223,6 +223,44 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .chips>*,.toolrow>*,.timeline>*,.trend>*{flex:none}
 .trendcard{background:linear-gradient(160deg,#d89bb4 0%,#a98aa8 100%)}
+.modegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modecard{border-radius:18px;padding:16px 10px;background:var(--soft);text-align:center;transition:.15s}
+.modecard .e{font-size:28px}.modecard b{display:block;font-size:14px;font-weight:800;margin-top:6px}.modecard span{display:block;font-size:12px;color:var(--sub);margin-top:2px}
+.modecard.on{background:#fff;box-shadow:inset 0 0 0 2px var(--pink),0 6px 16px rgba(255,92,147,.15)}
+.filelist{display:grid;gap:6px;margin-top:10px}
+.fileitem{display:flex;align-items:center;gap:8px;background:var(--soft);border-radius:12px;padding:6px 6px 6px 12px}
+.fileitem b{flex:1;font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fileitem .iconbtn{width:32px;height:32px;font-size:14px}
+.center{text-align:center}
+.autobtn{width:100%;margin:10px 0 2px}
+.srcgrid{grid-template-columns:repeat(4,1fr)}.srccard{text-align:center;padding:12px 4px}.srccard span:empty{display:none}
+
+.micwrap{position:relative}.micwrap .inp{padding-right:52px}
+.micbtn{position:absolute;right:6px;top:6px;height:34px;min-width:40px;padding:0 10px;border-radius:12px;background:var(--pink2);font-size:15px;font-weight:700;color:var(--pink)}
+.micbtn.on{background:var(--pink);color:#fff;animation:pulse 1s infinite}
+.micbtn.voicebig{position:static;width:100%;height:46px;margin:6px 0 10px;font-size:14px;background:var(--pink3);box-shadow:inset 0 0 0 1.5px var(--pink2)}
+.micbtn.voicebig.on{background:var(--pink);color:#fff}
+@keyframes pulse{50%{opacity:.7}}
+.aibtn{width:100%;margin-top:10px;background:var(--grad);color:#fff}
+.summary{margin-top:10px;background:var(--pink3);border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5}
+.mystory{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.autoinfo{margin-top:10px}
+.imgbox{position:relative}.imgbox .spin{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.6);font-size:22px}
+.saybox{background:var(--pink3);border-radius:14px;padding:10px 12px;margin:4px 0 8px;font-size:15px;font-weight:700;line-height:1.45}
+.saybox small,.cutcard .shot small{display:block;font-size:11px;font-weight:700;color:var(--pink);margin-bottom:3px}
+.cutcard .shot small{color:var(--sub)}
+.trimvid{width:100%;max-height:44vh;border-radius:16px;background:#000;object-fit:contain;margin-bottom:10px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vcard{position:relative;border-radius:16px;padding:12px;background:var(--soft);text-align:left}
+.vcard b{display:block;font-size:14px;font-weight:800}.vcard span{font-size:12px;color:var(--sub)}
+.vcard.on{background:#fff;box-shadow:inset 0 0 0 2px var(--pink)}
+.vcard .play{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--pink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.vorow{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.vorow .no{flex:none;width:22px;height:22px;border-radius:8px;background:var(--soft);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:3px}
+.vorow .words{flex:1;display:flex;flex-wrap:wrap;gap:4px}
+.vorow .w{padding:4px 7px;border-radius:8px;font-size:14px;background:transparent;line-height:1.3}
+.vorow .w.e{background:#ff5c93;color:#fff;font-weight:800}
+.vorow .iconbtn.ok{width:32px;height:32px;font-size:13px;color:var(--pink)}
 </style></head><body><div id="app"></div>
 <script>
 /* ===== 릴스 뷰티 스튜디오 — 대본·후킹·캡션 엔진 v2 ===== */
@@ -238,7 +276,7 @@ function hasBatchim(word) {
   if (/[a-zA-Z]/.test(ch)) return /[lmnLMN]/.test(ch);
   return false;
 }
-const JOSA = { '을': ['을', '를'], '이': ['이', '가'], '은': ['은', '는'], '과': ['과', '와'], '으로': ['으로', '로'], '이랑': ['이랑', '랑'], '이에요': ['이에요', '예요'], '아': ['아', '야'], '이라': ['이라', '라'], '이야': ['이야', '야'] };
+const JOSA = { '이라면': ['이라면', '라면'], '을': ['을', '를'], '이': ['이', '가'], '은': ['은', '는'], '과': ['과', '와'], '으로': ['으로', '로'], '이랑': ['이랑', '랑'], '이에요': ['이에요', '예요'], '아': ['아', '야'], '이라': ['이라', '라'], '이야': ['이야', '야'] };
 function josa(word, j) {
   const pair = JOSA[j]; if (!pair) return word + j;
   if (j === '으로') { const s = String(word); const c = s.charCodeAt(s.length - 1); if (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 === 8) return word + '로'; }
@@ -523,7 +561,8 @@ function generateHooks(type, v, n = 8) {
   const res = [], seen = new Set(), kinds = {};
   for (const h of sorted) {
     const vv = Object.assign({}, v, { ADJ: pick(MOOD_ADJ) });
-    const t = fill(h.t, vv).replace(/\n\s+/g, '\n');
+    let t = fill(h.t, vv).replace(/\n\s+/g, '\n');
+    { const L = t.split('\n'); if (L.length === 2) { const w = L[1].trim().split(/\s+/).pop().replace(/[^가-힣A-Za-z]/g, ''); if (w && new RegExp('\\s' + w + '$').test(L[0].trim())) { L[0] = L[0].trim().replace(new RegExp('\\s' + w + '$'), '템'); t = L.join('\n'); } } }
     if (seen.has(t) || (kinds[h.k] || 0) >= 2) continue;
     seen.add(t); kinds[h.k] = (kinds[h.k] || 0) + 1; res.push({ kind: h.k, text: t });
     if (res.length >= n) break;
@@ -635,12 +674,128 @@ const TIPS = {
   perfume: ['꿀팁💡 머리카락 끝에 칙', '손목 말고 머리 끝에 칙 뿌리면 잔향이 오래가.', '머리카락 끝에 뿌리면 잔향이 오래가요.'],
   etc: ['', '', '']
 };
+// ---------- 제품(카테고리)별 추천 디테일 ----------
+const CAT_DETAIL = {
+  '클렌저': { pts: ['저자극', '세안 후 안 당김', '노폐물 세정', '약산성', '거품 쫀쫀'], tex: ['쫀쫀한 거품', '젤', '오일', '밤'], ingr: ['약산성', '아미노산', '어성초', '녹차', '시카'], exp: ['세안하고 나서 안 당겨요', '모공 속까지 개운해요', '눈 안 시려요'], con: ['세정력이 순한 편', '거품 내는 데 시간 걸려요', '용량이 적은 편'], tip: '미온수로 거품 충분히 내서 30초만 롤링' },
+  '토너': { pts: ['수분 충전', '결 정돈', '진정', '흡수 빠름', '닦토·흡토 OK'], tex: ['워터리', '약간 점도', '쫀쫀'], ingr: ['히알루론산', '판테놀', '자작나무', '어성초', 'PHA'], exp: ['화장솜 없이 손으로 두드려도 쏙', '세안 직후 바르면 당김이 사라져요', '7스킨 해도 안 무거워요'], con: ['향이 조금 있어요', '용량 대비 가격이 있어요'], tip: '화장솜에 적셔 1분 팩처럼 올려두기' },
+  '패드': { pts: ['각질 정리', '진정', '결 매끈', '촉촉 에센스', '엠보 면'], tex: ['엠보 면', '부드러운 면', '에센스 가득'], ingr: ['PHA', '시카', '어성초', '나이아신아마이드', '히알루론산'], exp: ['아침에 한 장으로 세안 대신 써요', '닦고 나면 결이 매끈해요', '피곤한 날 팩처럼 붙여요'], con: ['에센스가 금방 마를 수 있어요', '집게가 없어요'], tip: '엠보 면으로 닦고 부드러운 면은 3분 팩' },
+  '세럼·앰플': { pts: ['고보습', '진정', '톤 케어', '탄력', '흡수 빠름'], tex: ['워터리', '쫀쫀', '젤', '오일'], ingr: ['PDRN', '나이아신아마이드', '비타민C', '펩타이드', '히알루론산', '레티놀'], exp: ['2주 쓰니까 피부 컨디션이 달라졌어요', '아침에 화장이 잘 먹어요', '자고 일어나도 촉촉해요'], con: ['처음엔 살짝 따끔할 수 있어요', '용량이 적은 편'], tip: '토너 바로 다음에 두세 방울, 손바닥으로 눌러주기' },
+  '크림': { pts: ['속건조 해결', '끈적임 없음', '장벽 강화', '진정', '물광'], tex: ['젤 크림', '쫀쫀', '리치', '가벼움', '크리미'], ingr: ['세라마이드', '판테놀', 'PDRN', '스쿠알란', '시카', '히알루론산'], exp: ['아침까지 촉촉함이 남아요', '바르고 바로 화장해도 안 밀려요', '건조한 겨울에도 당김 없어요'], con: ['여름엔 조금 무거울 수 있어요', '향이 조금 있어요'], tip: '건조한 볼은 한 번 더 얹어서 레이어링' },
+  '선크림': { pts: ['백탁 없음', '눈 시림 없음', '톤업', '끈적임 없음', '화장 잘 먹음'], tex: ['로션', '에센스', '크림', '스틱'], ingr: ['무기자차', '유기자차', '판테놀', '시카', '히알루론산'], exp: ['바르고 바로 쿠션 올려도 안 밀려요', '눈 시림이 없어요', '백탁 없이 맑게 발려요'], con: ['살짝 번들거릴 수 있어요', '덧바르기 애매해요'], tip: '외출 15분 전에 손가락 두 마디만큼' },
+  '마스크팩': { pts: ['즉각 진정', '수분 충전', '밀착력', '에센스 가득'], tex: ['얇은 시트', '하이드로겔', '모델링'], ingr: ['시카', '히알루론산', '알로에', '콜라겐', '비타민C'], exp: ['다음 날 화장이 확 잘 먹어요', '붙이고 나면 열감이 내려가요'], con: ['에센스가 흘러요', '사이즈가 커요'], tip: '냉장고에 넣었다가 쓰면 진정 효과 두 배' },
+  '쿠션': { pts: ['밀착력', '지속력', '얇게 발림', '다크닝 없음', '커버력'], tex: ['물광', '세미매트', '벨벳', '보송'], ingr: ['히알루론산', '나이아신아마이드', '시카'], exp: ['오후에도 무너짐이 덜해요', '마스크에 덜 묻어나요', '각질 부각이 없어요'], con: ['호수가 적어요', '커버력은 중간이에요'], tip: '퍼프 반만 묻혀서 얇게 두 번 두드리기' },
+  '파운데이션': { pts: ['커버력', '지속력', '밀착력', '들뜸 없음', '얇게 발림'], tex: ['세미매트', '물광', '벨벳', '리퀴드'], ingr: ['히알루론산', '스쿠알란', '나이아신아마이드'], exp: ['한 번만 발라도 잡티가 가려져요', '하루 종일 안 무너져요'], con: ['건조한 날엔 살짝 갈라질 수 있어요', '펌프가 없어요'], tip: '스펀지를 물에 적셔서 두드리면 더 얇게' },
+  '프라이머': { pts: ['모공 블러', '지속력 UP', '유분 잡음', '톤 보정'], tex: ['실키', '젤', '크림'], ingr: ['나이아신아마이드', '실리콘 프리'], exp: ['쿠션 지속력이 확실히 늘어요', '모공이 블러 처리돼요'], con: ['많이 바르면 밀려요'], tip: '모공 있는 곳만 손가락으로 톡톡' },
+  '컨실러': { pts: ['커버력', '다크서클 커버', '밀착력', '건조함 없음'], tex: ['크리미', '리퀴드', '스틱'], ingr: ['히알루론산'], exp: ['잡티가 한 번에 가려져요', '눈밑에 써도 안 갈라져요'], con: ['양 조절이 어려워요'], tip: '바르고 10초 뒤에 손가락 온기로 펴기' },
+  '파우더': { pts: ['유분 잡음', '보송함', '지속력', '가루날림 없음'], tex: ['루스', '팩트', '실키'], ingr: ['쌀 추출물', '실리카'], exp: ['오후에도 번들거림이 덜해요', '쿠션 위에 올려도 안 텁텁해요'], con: ['건성은 조금 건조할 수 있어요'], tip: '브러시로 털어낸 뒤 T존만 살짝' },
+  '립틴트': { pts: ['발색', '지속력', '착색', '각질 부각 없음', '유리알 광택', 'MLBB'], tex: ['젤리', '글로시', '벨벳', '매트', '워터'], ingr: ['호호바 오일', '히알루론산'], exp: ['밥 먹고 나서도 컬러가 남아요', '한 번만 발라도 얼굴이 살아나요', '데일리로 손이 제일 많이 가요'], con: ['착색이 강한 편', '각질 부각이 조금 있어요'], tip: '한 번 바르고 3분 뒤 글로스 한 겹' },
+  '립글로스': { pts: ['유리알 광택', '촉촉함', '끈적임 없음', '볼륨감'], tex: ['글로시', '젤리', '오일'], ingr: ['호호바 오일', '히알루론산', '비타민E'], exp: ['틴트 위에 올리면 맛집 입술 돼요', '건조한 입술이 촉촉해요'], con: ['지속력은 짧은 편', '머리카락이 붙어요'], tip: '입술 중앙에만 톡 올려서 볼륨감' },
+  '립밤': { pts: ['보습', '각질 케어', '은은한 컬러', '끈적임 없음'], tex: ['밤', '오일', '스틱'], ingr: ['시어버터', '호호바 오일', '세라마이드'], exp: ['자기 전에 바르면 아침에 각질이 없어요', '립 메이크업 전에 바르면 잘 먹어요'], con: ['컬러가 연해요'], tip: '자기 전에 두껍게 발라 립 마스크처럼' },
+  '아이섀도우': { pts: ['발색', '가루날림 없음', '데일리 컬러', '펄 반짝임', '블렌딩 쉬움'], tex: ['파우더리', '크리미', '글리터', '젤리'], ingr: [], exp: ['손가락으로 톡톡 해도 예쁘게 발려요', '오후에도 안 뭉쳐요'], con: ['펄이 조금 떨어져요'], tip: '베이스 컬러는 손가락, 포인트는 브러시' },
+  '마스카라': { pts: ['컬링 유지', '번짐 없음', '롱래시', '볼륨', '뭉침 없음'], tex: ['워터프루프', '필름', '볼륨'], ingr: [], exp: ['하루 종일 판다 눈 안 돼요', '컬이 오후까지 살아 있어요'], con: ['지울 때 조금 번거로워요'], tip: '뿌리부터 지그재그로 올려 바르기' },
+  '아이라이너': { pts: ['번짐 없음', '선명한 발색', '얇은 팁', '빠른 건조'], tex: ['리퀴드', '펜슬', '젤'], ingr: [], exp: ['손 떨려도 선이 예쁘게 나와요', '오후에도 안 번져요'], con: ['처음엔 조금 연해요'], tip: '눈꼬리 3mm만 살짝 빼기' },
+  '블러셔': { pts: ['자연스러운 혈색', '맑은 발색', '블렌딩 쉬움', '은은한 펄', '지속력'], tex: ['파우더리', '크림', '젤리', '리퀴드'], ingr: [], exp: ['생기 없어 보일 때 이거 하나면 돼요', '쿠션 위에 올려도 안 뭉쳐요'], con: ['손이 무거우면 진해져요'], tip: '볼 위쪽에 톡톡, 웃는 볼보다 살짝 위로' },
+  '하이라이터': { pts: ['은은한 광', '물광', '자연스러운 펄', '얼굴 입체감'], tex: ['파우더', '크림', '밤', '리퀴드'], ingr: [], exp: ['조명 아래서 얼굴이 확 살아나요', '과하지 않은 광이라 데일리로 써요'], con: ['펄 입자가 보일 수 있어요'], tip: '광대 위, 콧대, 입술산에만 손가락으로' },
+  '바디': { pts: ['보습', '끈적임 없음', '향', '각질 케어', '잔향'], tex: ['로션', '크림', '젤', '오일'], ingr: ['시어버터', '세라마이드', '판테놀', '알로에'], exp: ['샤워 후에 바르면 하루 종일 안 건조해요', '향이 은은하게 남아요'], con: ['흡수가 조금 느려요'], tip: '샤워 직후 물기 있을 때 바로' },
+  '헤어': { pts: ['윤기', '손상 케어', '정전기 방지', '향', '가벼운 마무리'], tex: ['오일', '밤', '미스트', '세럼'], ingr: ['아르간 오일', '케라틴', '단백질'], exp: ['드라이하고 나면 머릿결이 찰랑해요', '향이 하루 종일 은은해요'], con: ['많이 바르면 떡져요'], tip: '젖은 머리 끝에 두 펌프' },
+  '향수': { pts: ['잔향', '지속력', '살냄새', '포근한 향', '깨끗한 향'], tex: ['플로럴', '머스크', '시트러스', '우디'], ingr: [], exp: ['지나가면 무슨 향수냐고 물어봐요', '오후까지 은은하게 남아요'], con: ['지속력이 짧은 편이에요'], tip: '손목 말고 머리카락 끝에 칙' },
+  '기타': { pts: ['가성비', '휴대성', '디자인', '선물용'], tex: [], ingr: [], exp: ['매일 손이 가요'], con: ['가격이 조금 있어요'], tip: '' }
+};
+function catDetail(cat) { return CAT_DETAIL[cat] || CAT_DETAIL['기타']; }
+
+// ---------- 내레이션 흐름 다듬기: 빈 컷 메우기 · 접속어 겹침 없애기 · 컷 길이를 말 길이에 맞추기 ----------
+const BRIDGE = {
+  '썰': ['걔가 쓰는 건 믿고 사잖아.', '추천받은 제품이에요.'],
+  '공감': ['이거 진짜 공감하지?', '이런 고민 있으시죠?'],
+  '비교샷': ['바른 쪽이랑 안 바른 쪽, 차이 보이지?', '바른 쪽과 안 바른 쪽, 차이가 보이시죠?'],
+  '결과': ['바르고 나면 딱 이 느낌이야.', '바르고 나면 이런 느낌이에요.'],
+  '적용샷': ['얼굴에 올리면 이 느낌이야.', '얼굴에 바르면 이런 느낌이에요.'],
+  'B컷': ['디테일까지 예쁘지?', '디테일도 꼼꼼하게 봐주세요.'],
+  '리액션': ['솔직히 이 정도일 줄 몰랐어.', '기대 이상이었어요.'],
+  '전체샷': ['이렇게 모아두니까 더 예쁘다.', '한눈에 모아봤어요.'],
+  '손등 비교': ['차이 한눈에 보이지?', '차이가 한눈에 보여요.'],
+  '바르기': ['슥 바르면 끝이야.', '가볍게 펴 바르면 돼요.'],
+  '마무리': ['저장해뒀다가 쇼핑할 때 꺼내봐!', '저장해두셨다가 쇼핑할 때 꺼내보세요.'],
+  '추천 대상': ['이건 진짜 강추야!', '이런 분들께 추천해요.'],
+  '_': ['이거 봐봐.', '자세히 볼게요.']
+};
+function flowVO(cuts, v, pace) {
+  const chat = v.VT !== 'clean';
+  cuts.forEach((c, i) => {
+    const prev = cuts[i - 1];
+    if (!c.vo || !c.vo.trim()) {
+      const key = Object.keys(BRIDGE).find(k => c.role.endsWith(k)) || '_';
+      const b = BRIDGE[key][chat ? 0 : 1];
+      c.vo = b === (prev && prev.vo) ? '' : b;
+    }
+    // 썰 → 제품 등장 자연스럽게 잇기
+    if (prev && /^(후킹|썰)$/.test(prev.role) && /제품 등장|1 등장/.test(c.role)) c.vo = c.vo.replace(/^이게 바로 /, chat ? ({ person: '걔 파우치에서 맨날 나오는 게 바로 ', store: '다들 집어가던 게 바로 ', data: '그 1등이 바로 ' }[v.SRCMODE] || '그게 바로 이거야, ') : '바로 ');
+  });
+  // 같은 접속어가 연달아 나오지 않게
+  const opener = /^(근데|그리고|아니|진짜|무엇보다)\s*/;
+  let last = '';
+  cuts.forEach(c => {
+    const m = c.vo.match(opener); const w = m ? m[1] : '';
+    if (w && w === last) c.vo = c.vo.replace(opener, w === '근데' ? (chat ? '그리고 ' : '또 ') : '');
+    else if (w === '근데' && /근데/.test(last + '')) c.vo = c.vo.replace(opener, '');
+    last = (c.vo.match(opener) || [])[1] || '';
+  });
+  // 근데가 너무 많으면 두 번째부터 다른 말로
+  let n = 0; cuts.forEach(c => { if (/^근데 /.test(c.vo) && n++ > 0) c.vo = c.vo.replace(/^근데 /, chat ? '그리고 ' : '또 '); });
+  // 컷 길이 = 말 길이 (말이 화면보다 길어서 끊기지 않게)
+  const k = pace === 'normal' ? 1.12 : 1;
+  cuts.forEach(c => { if (c.vo) { const need = voSeconds(c.vo) * k + 0.15; if (need > c.d) c.d = Math.min(5, Math.round(need * 10) / 10); } });
+  return cuts;
+}
+
+// ---------- 앨범 영상 장면에 맞춰 컷 멘트 다시 쓰기 ----------
+const SCENES = [
+  { id: 'pack', name: '제품 보여주기' }, { id: 'tex', name: '제형·텍스처' }, { id: 'apply', name: '바르는 장면' },
+  { id: 'color', name: '발색·컬러' }, { id: 'after', name: '결과·완성' }, { id: 'compare', name: '비교' },
+  { id: 'face', name: '얼굴·리액션' }, { id: 'store', name: '매장·기타' }
+];
+function sceneOfRole(role) {
+  if (/등장|언박싱|선물|택배|STEP \d$/.test(role)) return 'pack';
+  if (/제형|성분/.test(role)) return 'tex';
+  if (/바르기|꿀팁/.test(role)) return 'apply';
+  if (/컬러|발색/.test(role)) return 'color';
+  if (/결과|완성|적용/.test(role)) return 'after';
+  if (/비교/.test(role)) return 'compare';
+  if (/후기|리액션|추천|마무리|댓글|쌩얼|공감/.test(role)) return 'face';
+  if (/썰|세일|매장/.test(role)) return 'store';
+  return 'pack';
+}
+function sceneCut(scene, p, v, dur) {
+  const pv = Object.assign({}, v, prodVars(p || {})), g = pv.GROUP, chat = v.VT !== 'clean', T = (a, b) => chat ? a : b;
+  const mo = moodOf(p || {}); const D = catDetail((p || {}).cat);
+  const pts = ((p && p.points && p.points.length) ? p.points : D.pts).map(pointOf);
+  const tex = texOf((p && p.tex) || D.tex[0] || ''), ing = ingrOf((p && p.ingr) || ''), exps = splitList(p && p.exp);
+  const sh = SHOTS[g] || SHOTS.etc;
+  const opts = {
+    pack: [{ cap: `${mo.mood} ✨`, vo: [T(`이게 바로 ${pv.BN}!`, `제품은 ${josa(pv.BN, '이에요')}.`), T(`${pv.W ? pv.W + '에서 ' : ''}요즘 제일 손이 가는 ${josa(pv.CAT, '이야')}.`, `요즘 제일 손이 가는 ${josa(pv.CAT, '이에요')}.`)], shot: sh.pack }],
+    tex: [{ cap: tex[0] ? tex[0].cap : '제형 미쳤다…', vo: [tex[0] ? T(casual(tex[0].vo) + '.', tex[0].vo + '.') : T('제형 봐봐, 진짜 예쁘지?', '제형부터 볼게요.'), ing[0] ? T(casual(ing[0].vo) + '.', ing[0].vo + '.') : (pts[0] ? T(casual(pts[0].vo), pts[0].vo) : '')], shot: sh.tex }],
+    apply: [{ cap: pts[0] ? pts[0].cap : '슥 바르면 끝', vo: [pts[0] ? T(casual(pts[0].vo), pts[0].vo) : T('슥 바르면 끝이야.', '가볍게 펴 발라요.'), D.tip ? T(casual(expSentence(D.tip)), expSentence(D.tip)) : ''], shot: sh.apply }],
+    color: [{ cap: T('천천히 색감 봐봐👀', '색감 확대🔍'), vo: [mo.desc ? T(`${mo.word} 컬러인데 ${mo.desc}.`, `${mo.word} 컬러라 화사해 보여요.`) : T('색감 진짜 예쁘지?', '색감을 확인해 보세요.'), pts[1] ? T(casual(pts[1].vo), pts[1].vo) : ''], shot: sh.stretch }],
+    after: [{ cap: pts[1] ? pts[1].cap : '완성샷✨', vo: [pts[1] ? T(casual(pts[1].vo), pts[1].vo) : T('바르고 나면 딱 이 느낌이야.', '바르고 나면 이런 느낌이에요.'), T('예쁜 자기들이 바르면 더 예쁘지 뭐~', '')], shot: sh.after }],
+    compare: [{ cap: '바른 쪽 vs 안 바른 쪽', vo: [T('바른 쪽이랑 안 바른 쪽, 차이 보이지?', '바른 쪽과 안 바른 쪽 차이가 보이시죠?'), pts[0] ? T(casual(pts[0].vo), pts[0].vo) : ''], shot: '바른 쪽 vs 안 바른 쪽' }],
+    face: [{ cap: exps[0] ? `💬 ${exps[0]}` : '이거 진짜임?!😳', vo: [exps[0] ? T(casual(expSentence(exps[0])), expSentence(exps[0])) : T('솔직히 이 정도일 줄 몰랐어.', '기대 이상이었어요.'), exps[1] ? T(casual(expSentence(exps[1])), expSentence(exps[1])) : ''], shot: sh.face }],
+    store: [{ cap: v.STORE ? `${v.STORE} 현장🛍️` : '요즘 다들 이거 사더라', vo: [v.STORE ? T(`${v.STORE} 가면 이거 다들 집어가더라.`, `${v.STORE}에서 인기 많은 제품이에요.`) : T('요즘 이거 진짜 많이 사더라.', '요즘 인기 많은 제품이에요.'), ''], shot: '매장 · 진열대 B컷' }]
+  }[scene] || [];
+  const o = opts[0] || { cap: '', vo: [''], shot: '' };
+  // 영상 길이에 맞춰 말 개수 조절
+  let vo = o.vo[0] || '';
+  const more = (o.vo[1] || '').replace(/\.?$/, '.');
+  if (o.vo[1] && voSeconds(vo + ' ' + more) <= dur + 0.2) vo = (vo + ' ' + more).trim();
+  while (vo && voSeconds(vo) > dur + 0.4 && /[,.]/.test(vo.slice(0, -1))) { const cut = vo.slice(0, -1).search(/[,.](?=[^,.]*$)/); if (cut < 5) break; vo = vo.slice(0, cut + 1); }
+  return { cap: o.cap, vo, line: vo.replace(/\.$/, ''), shot: o.shot };
+}
+
 function productBlock(p, v, i, n, type) {
   const pv = Object.assign({}, v, prodVars(p));
   const g = pv.GROUP, sh = SHOTS[g] || SHOTS.etc, chat = v.VT !== 'clean';
   const T = (a, b) => chat ? a : b;
   const mo = moodOf(p); if (i === 0 && v.MOOD) mo.mood = v.MOOD;
-  const pts = (p.points || []).filter(Boolean).map(pointOf);
+  const pts = ((p.points && p.points.length) ? p.points : catDetail(p.cat).pts.slice(0, 3)).filter(Boolean).map(pointOf);
   const ing = ingrOf(p.ingr), tex = texOf(p.tex), exps = splitList(p.exp), cons = splitList(p.con);
   const skinish = ['skin', 'body', 'hair'].includes(g), colorish = ['lip', 'cheek', 'eye'].includes(g) && mo.desc;
   const multi = n > 1;
@@ -769,7 +924,9 @@ function buildCuts(type, v, products, length, opts = {}) {
         if (type === 'swatch') blk = blk.filter(c => !['제형 디테일', '테스트'].includes(c.role)).map(c => c.role === '제형' ? Object.assign(c, { role: '발색', shot: (SHOTS[GROUP_OF[p.cat]] || SHOTS.lip).stretch }) : c);
         cuts = cuts.concat(blk);
       });
-      if (type === 'review') cuts.push({ role: '추천 대상', shot: '정면 셀카 / 제품 들고 끄덕', cap: v.SKIN ? `${v.SKIN} 피부면 무조건` : v.TONE ? `${v.TONE}이면 무조건` : v.TGT ? `${v.TGT}한테 강추🫶` : '이런 분께 추천🫶', sub: [v.SKIN && v.SKIN + ' 피부', v.CONCERN && v.CONCERN + ' 고민', v.TONE].filter(Boolean).join(' · '),
+      const fw = (ps[0] && ps[0].forWho) || '';
+      if (type === 'review' && fw) cuts.push({ role: '추천 대상', shot: '정면 셀카 / 제품 들고 끄덕', cap: `${josa(fw, '이라면')} 무조건🫶`, sub: v.CONCERN ? v.CONCERN + ' 고민' : '', line: `${josa(fw, '이라면')} 꼭 써봐`, vo: T(`${josa(fw, '이라면')} 이건 무조건이야!`, `${josa(fw, '이라면')} 꼭 써보세요.`), d: 1.6, pr: 1 });
+      else if (type === 'review') cuts.push({ role: '추천 대상', shot: '정면 셀카 / 제품 들고 끄덕', cap: v.SKIN ? `${v.SKIN} 피부면 무조건` : v.TONE ? `${v.TONE}이면 무조건` : v.TGT ? `${v.TGT}한테 강추🫶` : '이런 분께 추천🫶', sub: [v.SKIN && v.SKIN + ' 피부', v.CONCERN && v.CONCERN + ' 고민', v.TONE].filter(Boolean).join(' · '),
         line: v.SKIN ? `${v.SKIN} 피부면 꼭 써봐` : '이건 진짜 추천해', vo: T(pick(['예쁜 자기들이 바르면 더 예쁘지 뭐~', '우리 인친들이랑 너무 잘 어울릴 것 같아!', v.SKIN ? `${v.SKIN} 피부면 무조건이야!` : '이건 진짜 강추스!']), v.SKIN ? `${v.SKIN} 피부라면 꼭 써보세요.` : '고민이셨던 분들께 추천해요.'), d: 1.6, pr: 1 });
   }
   // 같이 쓰면 좋은 템 (추천 연관템이 선택된 경우)
@@ -794,17 +951,8 @@ function buildCuts(type, v, products, length, opts = {}) {
   ];
   let fi = 0;
   while (cuts.length < target && fi < fillers.length) { const pos = Math.max(2, cuts.length - (opts.dm && opts.dm.on ? 2 : 1)); cuts.splice(pos - (fi % 2), 0, Object.assign({ pr: 3 }, fillers[fi++])); }
-  // AI 음성 길이를 영상 길이에 맞추기 (덜 중요한 컷의 음성부터 비움)
-  const vidSec = cuts.reduce((a, c) => a + c.d, 0) * (opts.pace === 'normal' ? 1.15 : 1);
-  const order = ['비교샷', '썰', '공감', '적용샷', '결과', '꿀팁', '솔직 단점', '추천 대상', '마무리', '바르기', '가격', '발색', '사용', '디테일'];
-  const over = () => voSeconds(cuts.map(c => c.vo).join('')) > vidSec * 1.35;
-  for (const role of order) {
-    const hits = cuts.filter(c => c.role.endsWith(role) && c.vo).reverse();
-    for (const c of hits) { if (!over()) break; c.vo = ''; }
-  }
-  // 템포
-  const k = opts.pace === 'normal' ? 1.15 : 1;
-  cuts.forEach(c => { c.d = Math.round(c.d * k * 10) / 10; delete c.pr; });
+  cuts.forEach(c => { c.d = Math.round(c.d * (opts.pace === 'normal' ? 1.15 : 1) * 10) / 10; delete c.pr; });
+  flowVO(cuts, v, opts.pace);
   return cuts;
 }
 
@@ -968,7 +1116,7 @@ function makeVars(form) {
 // AI 음성 대본 예상 길이 (한국어 TTS 약 초당 7음절)
 function voSeconds(text) { return Math.round(String(text).replace(/[^가-힣a-zA-Z0-9]/g, '').length / 7 * 10) / 10; }
 
-window.Gen = { moodOptions, SOURCE_PRESETS, TARGET_PRESETS, moodOf, MOOD_ADJ, COLOR_MOOD, casual, INGR_SUGGEST, TEX_SUGGEST, EXP_SUGGEST, CON_SUGGEST, TYPES, CATEGORIES, GROUP_OF, SKIN_TYPES, CONCERNS, TONES, MOODS, SEASONS, DM_STYLES, get TRENDS() { return TRENDS; }, set TRENDS(t) { TRENDS = t; }, loadTrends, resolveSeason, generateHooks, buildCuts, subLines, recommendMusic, recommendFor, commentKit, buildCaption, buildHashtags, extraTagPool, isHotTag, makeVars, prodVars, priceInfo, pointOf, fill, won, pick, josa, voSeconds };
+window.Gen = { catDetail, CAT_DETAIL, sceneCut, SCENES, sceneOfRole, splitList, moodOptions, SOURCE_PRESETS, TARGET_PRESETS, moodOf, MOOD_ADJ, COLOR_MOOD, casual, INGR_SUGGEST, TEX_SUGGEST, EXP_SUGGEST, CON_SUGGEST, TYPES, CATEGORIES, GROUP_OF, SKIN_TYPES, CONCERNS, TONES, MOODS, SEASONS, DM_STYLES, get TRENDS() { return TRENDS; }, set TRENDS(t) { TRENDS = t; }, loadTrends, resolveSeason, generateHooks, buildCuts, subLines, recommendMusic, recommendFor, commentKit, buildCaption, buildHashtags, extraTagPool, isHotTag, makeVars, prodVars, priceInfo, pointOf, fill, won, pick, josa, voSeconds };
 
 /* ===== 저장소 · 폰트 · 미디어 · 렌더러 · 오디오 ===== */
 const W = 720, H = 1280;
@@ -1548,7 +1696,7 @@ class Player {
     if (P.overlays.badge) drawBadge(ctx, P);
     // 메인 자막
     const st = this.styleOf(cut);
-    const anim = st.anim || 'pop';
+    const anim = cut.cont ? 'none' : (st.anim || 'pop');
     const opt = { scale: cut.hook ? 1.18 : 1 };
     if (anim === 'pop') opt.pop = lt < 0.28 ? Math.max(0.01, easeOutBack(lt / 0.28)) : 1;
     if (anim === 'fade') opt.alpha = Math.min(1, lt / 0.3);
@@ -1557,7 +1705,7 @@ class Player {
     // 작은 정보 글씨
     if (P.overlays.sub !== false && cut.sub) {
       const ss = { font: 'Noto Sans KR', size: 30, color: '#ffffff', stroke: '#000', strokeW: 0, bg: 'box', bgColor: 'rgba(0,0,0,0.5)' };
-      drawCaption(ctx, cut.sub, ss, W / 2, H * st.pos + capH * (opt.pop || 1) / 2 + 46, { maxW: W * 0.84, alpha: Math.min(1, Math.max(0, (lt - 0.15) / 0.25)) });
+      drawCaption(ctx, cut.sub, ss, W / 2, H * st.pos + capH * (opt.pop || 1) / 2 + 46, { maxW: W * 0.84, alpha: cut.cont ? 1 : Math.min(1, Math.max(0, (lt - 0.15) / 0.25)) });
     }
     // 제품 라벨
     if (P.overlays.label && cut.label && cut.lab) {
@@ -1749,33 +1897,15 @@ async function elSpeak(text, prev, next) {
 }
 function voStatus(P) {
   const withVo = P.cuts.filter(c => (c.vo || '').trim());
-  const done = withVo.filter(c => c.voKey && c.voFor === c.vo);
-  return { total: withVo.length, done: done.length, chars: withVo.filter(c => !(c.voKey && c.voFor === c.vo)).reduce((a, c) => a + c.vo.length, 0) };
-}
-async function generateVoices(P, onProg) {
-  const c = elCfg(); if (!c.voice) throw new Error('목소리를 먼저 골라주세요');
-  const cuts = P.cuts.filter(x => (x.vo || '').trim());
-  let n = 0;
-  for (let i = 0; i < cuts.length; i++) {
-    const cut = cuts[i];
-    if (cut.voKey && cut.voFor === cut.vo) { n++; continue; }
-    onProg && onProg(n, cuts.length, cut);
-    const blob = await elSpeak(cut.vo.trim(), cuts[i - 1] && cuts[i - 1].vo, cuts[i + 1] && cuts[i + 1].vo);
-    if (cut.voKey) DB.del('blobs', cut.voKey).catch(() => { });
-    cut.voKey = await putBlob(blob); cut.voFor = cut.vo;
-    AudioEng.bufCache.delete(cut.voKey);
-    const buf = await AudioEng.decode(cut.voKey); cut.voDur = buf ? Math.round(buf.duration * 100) / 100 : 0;
-    n++; onProg && onProg(n, cuts.length, cut); saveP();
-  }
-  if (voiceCfg(P).fit) fitCutsToVoice(P);
-  saveP(true);
+  const done = withVo.filter(c => c.voKey && c.voFor === voSig(c));
+  return { total: withVo.length, done: done.length, chars: withVo.filter(c => !(c.voKey && c.voFor === voSig(c))).reduce((a, c) => a + c.vo.length, 0) };
 }
 // 음성이 다음 음성 컷 전에 끝나도록 컷 길이 늘리기
 function fitCutsToVoice(P) {
   const cs = P.cuts; let changed = 0;
   for (let i = 0; i < cs.length; i++) {
-    const c = cs[i]; if (!c.voKey || !c.voDur || c.voFor !== c.vo) continue;
-    let j = i + 1; while (j < cs.length && !(cs[j].voKey && cs[j].voFor === cs[j].vo)) j++;
+    const c = cs[i]; if (!c.voKey || !c.voDur || c.voFor !== voSig(c)) continue;
+    let j = i + 1; while (j < cs.length && !(cs[j].voKey && cs[j].voFor === voSig(cs[j]))) j++;
     // 음성이 없는 컷까지 이어서 깔 수 있음 → i..j-1 구간
     const span = cs.slice(i, j).reduce((a, x) => a + x.d, 0);
     const need = c.voDur + 0.2;
@@ -1849,6 +1979,139 @@ function voiceSheet(onDone) {
   close = sheet('🎙 AI 음성 넣기', wrap, () => { if (window.speechSynthesis) speechSynthesis.cancel(); onDone && onDone(); });
 }
 
+/* ===== AI 도우미: 사진으로 제품 찾기 · 말로 입력 ===== */
+const AI = {
+  _s: null,
+  async sample() { if (this._s !== null) return this._s; this._s = (window.claude && claude.use) ? await Promise.resolve(claude.use('sample')).catch(() => null) : null; return this._s; },
+  key() { return (App.settings.ak || '').trim(); },
+  async ready() { return !!(await this.sample()) || !!this.key(); },
+  // 이미지 + 질문 → JSON
+  async json(prompt, img, search) {
+    const s = await this.sample();
+    if (s) {
+      const opts = { modelTier: 'default' };
+      if (img) opts.images = [img];
+      try { const lim = await s.limits(); if (search && lim && lim.webSearch && !img) opts.webSearch = true; } catch (e) { }
+      const r = await s(prompt + '\n\nJSON 하나만 답하세요. 설명이나 코드블록 없이.', opts);
+      return parseJSON(r.text);
+    }
+    const k = this.key(); if (!k) throw new Error('NO_AI');
+    const content = [];
+    if (img) content.push({ type: 'image', source: { type: 'base64', media_type: img.type || 'image/jpeg', data: await b64(img) } });
+    content.push({ type: 'text', text: prompt + '\n\nJSON 하나만 답하세요. 설명이나 코드블록 없이.' });
+    const body = { model: 'claude-sonnet-5-5', max_tokens: 1500, messages: [{ role: 'user', content }] };
+    if (search) body.tools = [{ type: 'web_search_20250305', name: 'web_search', max_uses: 3 }];
+    let r;
+    try { r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': k, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, body: JSON.stringify(body) }); }
+    catch (e) { throw new Error('인터넷 연결을 확인해 주세요'); }
+    if (!r.ok) { if (r.status === 401) throw new Error('Claude API 키가 맞지 않아요'); if (r.status === 429) throw new Error('잠시 후 다시 해주세요'); throw new Error('AI 오류 ' + r.status); }
+    const j = await r.json();
+    return parseJSON((j.content || []).filter(x => x.type === 'text').map(x => x.text).join('\n'));
+  }
+};
+function parseJSON(t) { const m = String(t || '').match(/\{[\s\S]*\}/); if (!m) throw new Error('AI 답을 읽지 못했어요'); return JSON.parse(m[0]); }
+function b64(blob) { return new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.readAsDataURL(blob); }); }
+
+// 1) 제품 사진 → 정보
+async function identifyProduct(p, img) {
+  const cats = Object.keys(G.CATEGORIES).join(', ');
+  const step1 = await AI.json(`이 사진 속 화장품을 알아봐 주세요. 한국 시장 기준.
+{"brand":"브랜드(한글)","name":"제품명(한글, 호수 제외)","shade":"호수/컬러명(보이면)","cat":"다음 중 하나: ${cats}","sure":true/false}`, img, false);
+  const who = [step1.brand, step1.name, step1.shade].filter(Boolean).join(' ');
+  if (!who) throw new Error('제품을 알아보지 못했어요. 브랜드·이름을 직접 써주세요');
+  const det = G.catDetail(step1.cat);
+  const info = await AI.json(`한국 화장품 "${who}" (${step1.cat})의 공식 설명과 리뷰를 바탕으로 정리해 주세요. 확실하지 않은 건 빈칸으로.
+{"price":정가 숫자(원) 또는 0,
+"where":"주로 파는 곳(예: 올리브영)",
+"points":["핵심 특징 3~4개, 각 8자 이내"],
+"ingr":"주요 성분 쉼표로(없으면 빈칸)",
+"tex":"제형·마무리감 쉼표로 (예: ${det.tex.slice(0, 3).join(', ')})",
+"color":"컬러 느낌(색조만, 예: 물먹 코랄)",
+"forWho":"이런 사람에게 맞음, 15자 이내 (예: 속건조 있는 건성)",
+"skin":"건성/지성/복합성/민감성/수부지/중성 중 하나 또는 빈칸",
+"concern":"속건조/모공/각질/트러블/붉은기/칙칙함/다크서클/화장 뜸 중 하나 또는 빈칸",
+"tip":"사용 꿀팁 한 문장",
+"con":"흔히 말하는 아쉬운 점 한 가지",
+"summary":"'이 제품은 ~가 들어간, ~한 분들을 위한 ~예요.' 형식 한 문장"}`, null, true);
+  Object.assign(p, {
+    brand: step1.brand || p.brand, name: step1.name || p.name, shade: step1.shade || p.shade,
+    cat: G.CATEGORIES[step1.cat] ? step1.cat : p.cat,
+    price: info.price ? String(info.price) : p.price, where: info.where || p.where,
+    pointsText: (info.points || []).join(', ') || p.pointsText, ingr: info.ingr || p.ingr, tex: info.tex || p.tex,
+    color: info.color || p.color, tip: info.tip || p.tip, con: p.con || info.con || '',
+    forWho: info.forWho || '', summary: info.summary || '', aiFilled: true
+  });
+  const F = App.P.form;
+  if (info.skin && !F.skin && G.SKIN_TYPES.includes(info.skin)) F.skin = info.skin;
+  if (info.concern && !F.concern && G.CONCERNS.includes(info.concern)) F.concern = info.concern;
+  return p;
+}
+
+// 2) 말로 한 내용 → 칸 나누기
+async function speechToFields(p, text) {
+  if (await AI.ready()) {
+    try {
+      const r = await AI.json(`다음은 화장품 "${[p.brand, p.name].join(' ')}"(${p.cat})에 대해 사용자가 말로 한 후기예요:
+"""${text}"""
+사용자가 한 말만 나눠 주세요. 지어내지 마세요. 말투는 자연스럽게 다듬어도 돼요.
+{"exp":["직접 써본 경험 문장들"],"con":"아쉬운 점(없으면 빈칸)","tip":"사용 꿀팁(없으면 빈칸)","price":숫자 또는 0,"where":"산 곳(없으면 빈칸)"}`, null, false);
+      if (r.exp && r.exp.length) p.exp = [p.exp, r.exp.join(', ')].filter(Boolean).join(', ');
+      if (r.con) p.con = r.con; if (r.tip) p.tip = r.tip; if (r.price) p.price = String(r.price); if (r.where) p.where = r.where;
+      return;
+    } catch (e) { }
+  }
+  // AI 없을 때: 문장 단위로 대충 나누기
+  text.split(/(?<=[.!?。])\s+|\s*(?:그리고|근데)\s+/).map(s => s.trim()).filter(Boolean).forEach(s => {
+    if (/아쉬|단점|별로|불편/.test(s)) p.con = s.replace(/^(아쉬운 점은|단점은)\s*/, '');
+    else if (/팁|하면 좋|꿀팁/.test(s)) p.tip = s.replace(/^(꿀팁은|팁은)\s*/, '');
+    else { const m = s.match(/(\d[\d,]*)\s*(원|만\s*원)/); if (m && !p.price) p.price = m[2].includes('만') ? String(parseInt(m[1]) * 10000) : m[1].replace(/,/g, ''); p.exp = [p.exp, s].filter(Boolean).join(', '); }
+  });
+}
+
+// 3) 마이크
+const Mic = {
+  _d: undefined,
+  async dict() { if (this._d !== undefined) return this._d; this._d = (window.claude && claude.use) ? await Promise.resolve(claude.use('dictation')).catch(() => null) : null; return this._d; },
+  SR: () => window.SpeechRecognition || window.webkitSpeechRecognition
+};
+// 버튼 하나: 누르면 듣고, 다시 누르면 멈춤. onText(최종 문장)
+function micBtn(onText, label = '🎤') {
+  let on = false, rec = null, d = null, buf = '';
+  const b = h('button', { class: 'micbtn', type: 'button', 'aria-label': '말로 입력' }, label);
+  Mic.dict().then(x => d = x);
+  const done = () => { on = false; b.classList.remove('on'); b.textContent = label; if (buf.trim()) onText(buf.trim()); buf = ''; };
+  b.onclick = () => {
+    if (on) { if (rec) rec.stop(); if (d) d.stop().catch(() => { }); return; }
+    if (d) {
+      on = true; b.classList.add('on'); b.textContent = '■ 듣는 중';
+      d.onFinal(({ text }) => { buf += ' ' + text; });
+      d.onState(({ state }) => { if (state === 'idle' && on) done(); });
+      d.start().catch(e => { on = false; b.classList.remove('on'); b.textContent = label; if (e && e.code === 'not_granted') Mic._d = null; toast('마이크를 쓸 수 없어요. 키보드의 🎤를 눌러 말해도 돼요', 3000); });
+      return;
+    }
+    const SR = Mic.SR();
+    if (!SR) { toast('키보드의 🎤 버튼을 눌러 말하면 글자로 바뀌어요', 3000); return; }
+    rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
+    rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) buf += ' ' + e.results[i][0].transcript; };
+    rec.onerror = e => { if (e.error === 'not-allowed') toast('마이크 권한을 허용해 주세요'); };
+    rec.onend = done;
+    try { rec.start(); on = true; b.classList.add('on'); b.textContent = '■ 듣는 중'; } catch (e) { toast('키보드의 🎤 버튼을 눌러 말해도 돼요'); }
+  };
+  return b;
+}
+// 입력칸 + 마이크
+function withMic(el, onText) { return h('div', { class: 'micwrap' }, el, micBtn(t => { el.value = (el.value ? el.value.replace(/\s*$/, ', ') : '') + t; el.dispatchEvent(new Event('input')); onText && onText(t); })); }
+
+// AI 설정 (설치 앱용 키)
+function aiKeySheet(after) {
+  const s = App.settings;
+  sheet('사진으로 제품 찾기', h('div', null,
+    h('p', { class: 'kbd', style: { lineHeight: 1.6 } }, 'Claude 앱 안에서는 그냥 쓸 수 있어요. 홈 화면 앱에서는 Claude API 키가 필요해요 (사용한 만큼 요금).'),
+    field('Claude API 키 (이 폰에만 저장)', inp(s.ak, v => { s.ak = v.trim(); saveSettings(); }, { type: 'password', placeholder: 'sk-ant-…', autocomplete: 'off' })),
+    h('p', { class: 'kbd' }, 'console.anthropic.com → API Keys에서 만들어요.'),
+    h('button', { class: 'btn', style: { marginTop: '10px' }, onclick: () => { document.querySelectorAll('.sheet-bg').forEach(e => e.remove()); after && after(); } }, '확인')));
+}
+
 /* ===== 화면 v2 ===== */
 const G = window.Gen;
 const App = {
@@ -1898,7 +2161,7 @@ function newProject() {
     music: [], caption: '', tags: [], tagPool: []
   };
 }
-function blankProd(cat = '크림', where = '') { return { id: uid(), brand: '', name: '', shade: '', cat, price: '', sale: '', where, pointsText: '', ingr: '', tex: '', exp: '', con: '', color: '', tip: '', imgKey: null }; }
+function blankProd(cat = '크림', where = '') { return { id: uid(), brand: '', name: '', shade: '', cat, price: '', sale: '', where, pointsText: '', ingr: '', tex: '', exp: '', con: '', color: '', tip: '', forWho: '', summary: '', imgKey: null }; }
 
 // ---------- 공통 UI ----------
 function topbar(title, sub, left, right) { return h('div', { class: 'topbar' }, left || null, h('h1', null, title, sub ? h('small', { text: sub }) : null), right || null); }
@@ -1944,11 +2207,12 @@ async function shrinkImage(file, max = 1280) {
   } catch (e) { return file; }
 }
 function go(screen) { if (App.player) App.player.stop(); closeTool(); App.screen = screen; render(); window.scrollTo(0, 0); }
-function render() { const r = root(); r.innerHTML = ''; ({ home: renderHome, form: renderForm, plan: renderPlan, studio: renderStudio, export: renderExport })[App.screen](); }
+function render() { const r = root(); r.innerHTML = ''; ({ home: renderHome, form: renderForm, plan: renderPlan, studio: renderStudio, export: renderExport, auto: renderAuto, voice: renderVoice })[App.screen](); }
 const keepScroll = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
 
 // ---------- 홈 ----------
 function guideTip(key, icon, html) {
+  return null;
   const st = App.settings.tips || (App.settings.tips = {});
   if (st[key]) return null;
   const el = h('div', { class: 'guide-tip' }, h('div', { class: 'gi' }, icon), h('div', { style: { flex: 1 } }, ...html),
@@ -1957,9 +2221,9 @@ function guideTip(key, icon, html) {
 }
 function onboarding() {
   const slides = [
-    ['🎬', '정보만 넣으면 기획 끝', '영상 종류, 제품, 누구 추천인지만 고르면 후킹 섬네일 · 컷별 자막 · AI 음성 대본까지 한 번에 짜드려요.'],
-    ['📷', '대사 보면서 컷마다 촬영', '촬영 화면 위에 그 컷의 대사가 떠요. 정해진 초만큼 찍히고 자동으로 멈춰요. 앨범 영상을 넣어도 돼요.'],
-    ['✨', '영상 · 캡션 · 태그 한 번에', '자막·효과음·음악·AI 음성이 입혀진 영상이 나오고, 업로드용 캡션과 해시태그 5개, DM 답장까지 복사만 하면 돼요.']
+    ['🎬', '정보만 넣으면', '후킹 · 대본 · 캡션을 짜드려요.'],
+    ['📷', '찍거나, 올리거나', '대본 보며 찍거나\n찍어둔 영상을 올리면 자동 편집.'],
+    ['✨', '저장하고 업로드', '영상 · 캡션 · 태그 복사만 하면 끝.']
   ];
   let i = 0; const box = h('div');
   const draw = () => {
@@ -1969,7 +2233,7 @@ function onboarding() {
       h('button', { class: 'btn pink', onclick: () => { if (i < slides.length - 1) { i++; draw(); } else { App.settings.onboarded = 1; saveSettings(); close(); } } }, i < slides.length - 1 ? '다음' : '시작하기'));
   };
   draw();
-  const close = sheet('black beauty studio 사용법', box, () => { App.settings.onboarded = 1; saveSettings(); });
+  const close = sheet('사용법', box, () => { App.settings.onboarded = 1; saveSettings(); });
 }
 function renderHome() {
   const r = root();
@@ -1979,17 +2243,15 @@ function renderHome() {
   const page = h('div', { class: 'page' });
   const start = () => { App.P = newProject(); App.formStep = 1; go('form'); };
   app(page, h('div', { class: 'hero' },
-    h('div', { class: 'hi' }, `${App.settings.handle || ''} 오늘도 찐템 하나 올려볼까요?`),
-    h('h2', null, '정보만 넣으면', h('br'), '후킹부터 영상까지 ✨'),
-    h('button', { class: 'go', onclick: start }, '＋ 새 릴스 만들기'),
-    h('div', { class: 'flow' }, h('div', null, h('b', null, '①'), '정보 입력'), h('div', null, h('b', null, '②'), '컷별 촬영'), h('div', null, h('b', null, '③'), '저장·업로드'))));
+    h('h2', null, '오늘의 릴스 ✨'),
+    h('button', { class: 'go', onclick: start }, '＋ 새로 만들기')));
   // 요즘 잘 먹히는 후킹 예시
   const T = G.TRENDS;
   const ex = [['출처 권위', '승무원 필수템', '물먹 베이지 립'], ['매장 목격', '올영에서', '이것만 사가더라'], ['순위', '올영 판매순위', 'TOP3 립'], ['무드 네이밍', '첫사랑 되는', '물복숭아 블러셔'], ['썰·스토리', '직장에 남자들이', '다 좋아하는 여자애'], ['가성비', '만원도 안 하는데', '명품급 쿠션']];
-  app(page, h('div', { class: 'sechead' }, h('h3', null, '요즘 잘 눌리는 후킹'), h('span', null, `트렌드 ${T.updated} 기준`)),
+  app(page, h('div', { class: 'sechead' }, h('h3', null, '요즘 후킹'), h('span', null, '')),
     h('div', { class: 'trend' }, ex.map(([k, a, b]) => h('div', { class: 'trendcard' }, h('small', null, k), a, h('br'), h('em', null, b)))));
-  app(page, h('div', { class: 'sechead' }, h('h3', null, '내 영상'), h('span', null, App.projects.length ? `${App.projects.length}개 · ⋯ 눌러 복제/삭제` : '')));
-  if (!App.projects.length) app(page, h('div', { class: 'empty' }, '아직 만든 영상이 없어요.', h('br'), '위의 ', h('b', null, '＋ 새 릴스 만들기'), '로 시작해 보세요!'));
+  app(page, h('div', { class: 'sechead' }, h('h3', null, '내 영상'), h('span', null, '')));
+  if (!App.projects.length) app(page, h('div', { class: 'empty' }, '아직 영상이 없어요'));
   else {
     const g = h('div', { class: 'grid2' });
     App.projects.forEach(p => {
@@ -2027,8 +2289,8 @@ function openSettings() {
 // ---------- 1. 정보 입력 (3단계) ----------
 function renderForm() {
   const P = App.P, r = root(), step = App.formStep;
-  const titles = ['', '어떤 영상을 만들까요?', '어떤 제품인가요?', '누구 이야기인가요?'];
-  app(r, topbar(titles[step], `${step}/3 단계 · 대충 넣어도 괜찮아요`, backBtn(async () => { if (step > 1) { App.formStep--; go('form'); } else { if (hasInput(P)) saveP(true); await loadProjects(); go('home'); } })),
+  const titles = ['', '어떤 영상?', '어떤 제품?', '누구 이야기?'];
+  app(r, topbar(titles[step], `${step}/3`, backBtn(async () => { if (step > 1) { App.formStep--; go('form'); } else { if (hasInput(P)) saveP(true); await loadProjects(); go('home'); } })),
     h('div', { class: 'steps' }, ['영상 종류', '제품 정보', '이야기·타깃'].map((n, k) => h('div', { class: k < step ? 'on' : '' }, h('i'), n))));
   const page = h('div', { class: 'page' });
   if (step === 1) formStep1(page); else if (step === 2) formStep2(page); else formStep3(page);
@@ -2039,22 +2301,22 @@ function renderForm() {
 }
 function formStep1(page) {
   const P = App.P, F = P.form;
-  app(page, guideTip('t1', '💡', [h('b', null, '영상 종류'), '를 고르면 그에 맞는 컷 구성이 나와요. 처음이면 ', h('b', null, '제품 리뷰'), '부터 추천!']), h('div', { class: 'sec' },
-    h('div', { class: 'typegrid' }, G.TYPES.map(t => h('button', { class: 'typecard' + (P.type === t.id ? ' on' : ''), onclick: () => { P.type = t.id; if (t.id === 'vs' && F.products.length < 2) F.products.push(blankProd(F.products[0].cat, F.products[0].where)); keepScroll(); } }, h('div', { class: 'e' }, t.emoji), h('b', null, t.name))))),
-    h('div', { class: 'sec' },
-      field('분위기', chipGroup(G.MOODS, F.mood, v => { F.mood = v; keepScroll(); }, { pink: true })),
-      h('p', { class: 'kbd', style: { margin: '4px 0 0' } }, '기본 12컷 · 빠른 전개예요. 3단계 “더 설정”에서 바꿀 수 있어요.')));
+  app(page, h('div', { class: 'sec' }, h('h2', null, '만드는 방법'),
+    h('div', { class: 'modegrid' },
+      modeCard('📋', '대본 보며 찍기', '컷마다 촬영', P.mode !== 'auto', () => { P.mode = 'script'; keepScroll(); }),
+      modeCard('🪄', '찍은 영상 올리기', '자동으로 편집', P.mode === 'auto', () => { P.mode = 'auto'; keepScroll(); }))),
+    h('div', { class: 'sec' }, h('h2', null, '영상 종류'),
+    h('div', { class: 'typegrid' }, G.TYPES.filter((t, k) => k < 6 || App.allTypes || P.type === t.id).map(t => h('button', { class: 'typecard' + (P.type === t.id ? ' on' : ''), onclick: () => { P.type = t.id; if (t.id === 'vs' && F.products.length < 2) F.products.push(blankProd(F.products[0].cat, F.products[0].where)); keepScroll(); } }, h('div', { class: 'e' }, t.emoji), h('b', null, t.name)))),
+    App.allTypes ? null : h('button', { class: 'btn sm ghost', style: { width: '100%', marginTop: '8px' }, onclick: () => { App.allTypes = true; keepScroll(); } }, '더보기 ⌄')));
 }
 function formStep2(page) {
   const P = App.P, F = P.form, type = G.TYPES.find(t => t.id === P.type);
-  app(page, guideTip('t2', '🧴', ['브랜드·제품명만 넣어도 돼요. ', h('b', null, '컬러·성분·내 후기'), '를 채울수록 대본이 풍성해져요.']));
   F.products.forEach((p, i) => app(page, prodCard(p, i)));
   if (type.multi) app(page, h('button', { class: 'btn ghost', style: { marginBottom: '12px' }, onclick: () => { const l = F.products[F.products.length - 1]; F.products.push(blankProd(l.cat, l.where)); keepScroll(); } }, '＋ 제품 추가'));
   // 연관템 추천
   const rec = G.recommendFor(F);
   if (rec.pairs.length) {
-    app(page, h('div', { class: 'sec' }, h('h2', null, '✨ 같이 추천하면 좋은 템'),
-      h('p', { class: 'hint' }, type.multi ? '누르면 제품으로 추가돼요.' : '하나 고르면 “꿀조합” 컷이 영상에 들어가요.'),
+    app(page, h('div', { class: 'sec' }, h('h2', null, '✨ 꿀조합 템'),
       h('div', { class: 'chips' }, rec.pairs.map(([name, cat]) => h('button', { class: 'chip' + (P.pairWith === name ? ' on' : ''), onclick: () => {
         if (type.multi) { const np = blankProd(cat, F.products[0].where); np.name = name; F.products.push(np); toast(`“${name}” 추가! 브랜드·이름을 채워주세요`); }
         else P.pairWith = P.pairWith === name ? '' : name;
@@ -2062,16 +2324,47 @@ function formStep2(page) {
       } }, '＋ ' + name)))));
   }
 }
+function catDefaults(p) {
+  const D = G.catDetail(p.cat);
+  if (!p.pointsText || p._defPts) { p.pointsText = D.pts.slice(0, 3).join(', '); p._defPts = true; }
+  if (!p.tex || p._defTex) { p.tex = D.tex[0] || ''; p._defTex = true; }
+  if (!p.tip || p._defTip) { p.tip = D.tip || ''; p._defTip = true; }
+}
+async function photoFill(p) {
+  const f = await pickFile('image/*'); if (!f) return;
+  const img = await shrinkImage(f, 1280); p.imgKey = await putBlob(img); keepScroll();
+  if (!(await AI.ready())) { aiKeySheet(() => photoFill2(p, img)); return; }
+  photoFill2(p, img);
+}
+async function photoFill2(p, img) {
+  if (!(await AI.ready())) return;
+  App.aiBusy = p.id; keepScroll();
+  try { await identifyProduct(p, img); p._defPts = p._defTex = p._defTip = false; toast('제품 정보를 채웠어요 ✨ 틀린 곳만 고쳐주세요', 2600); }
+  catch (e) { toast(e.message === 'NO_AI' ? '사진으로 찾기를 쓸 수 없어요' : e.message, 3000); }
+  App.aiBusy = null; saveP(); keepScroll();
+}
 function prodCard(p, i) {
-  const F = App.P.form;
-  const img = h('button', { class: 'imgbox', onclick: async () => { const f = await pickFile('image/*'); if (!f) return; p.imgKey = await putBlob(await shrinkImage(f)); keepScroll(); } }, '📷');
-  if (p.imgKey) blobURL(p.imgKey).then(u => { img.innerHTML = ''; img.append(h('img', { src: u, alt: '' })); });
-  const g = G.GROUP_OF[p.cat] || 'etc';
-  const sugg = G.recommendFor({ products: [p] }).points;
-  const ptsInp = inp(p.pointsText, v => p.pointsText = v, { placeholder: '특징 (쉼표로) · 아래 눌러서 추가' });
-  const more = h('details', { class: 'more', open: !!(p.shade || p.sale) },
-    h('summary', null, '호수 · 할인가 더보기'),
-    h('div', { class: 'row', style: { marginTop: '8px' } }, field('호수·컬러', inp(p.shade, v => p.shade = v, { placeholder: '예: 03 피그' })), field('할인가', inp(p.sale, v => p.sale = v, { inputmode: 'numeric', placeholder: '세일가' }))));
+  const F = App.P.form; const D = G.catDetail(p.cat); const g = G.GROUP_OF[p.cat] || 'etc';
+  if (!p.aiFilled) catDefaults(p);
+  const busy = App.aiBusy === p.id;
+  const img = h('button', { class: 'imgbox', onclick: () => photoFill(p) }, busy ? '⏳' : '📷');
+  if (p.imgKey) blobURL(p.imgKey).then(u => { img.innerHTML = ''; img.append(h('img', { src: u, alt: '' })); if (busy) img.append(h('span', { class: 'spin' }, '⏳')); });
+  const edited = key => v => { p[key] = v; if (key === 'pointsText') p._defPts = false; if (key === 'tex') p._defTex = false; if (key === 'tip') p._defTip = false; };
+  const expTa = ta(p.exp, v => p.exp = v, { rows: 2, placeholder: '써보니 어땠는지 한 줄이면 충분해요' });
+  const info = h('details', { class: 'more autoinfo' },
+    h('summary', null, p.aiFilled ? '제품 정보 (자동) · 수정' : '제품 정보 · 수정'),
+    h('div', { style: { marginTop: '10px' } },
+      h('div', { class: 'row' },
+        h('select', { class: 'inp', onchange: e => { p.cat = e.target.value; catDefaults(p); keepScroll(); } }, Object.keys(G.CATEGORIES).map(c => h('option', { value: c, selected: p.cat === c }, c))),
+        inp(p.price, v => p.price = v, { inputmode: 'numeric', placeholder: '가격' }),
+        inp(p.where, v => p.where = v, { placeholder: '구매처' })),
+      h('div', { class: 'row', style: { marginTop: '8px' } }, inp(p.shade, v => p.shade = v, { placeholder: '호수·컬러' }), inp(p.sale, v => p.sale = v, { inputmode: 'numeric', placeholder: '할인가' })),
+      field('특징', inp(p.pointsText, edited('pointsText'))), listChips(p, 'pointsText', D.pts),
+      ['lip', 'cheek', 'eye', 'base'].includes(g) ? field('컬러', inp(p.color, v => p.color = v, { placeholder: '예: 물먹 코랄' })) : null,
+      D.ingr.length ? [field('성분', inp(p.ingr, v => p.ingr = v)), listChips(p, 'ingr', D.ingr)] : null,
+      D.tex.length ? [field('제형', inp(p.tex, edited('tex'))), listChips(p, 'tex', D.tex)] : null,
+      field('꿀팁', inp(p.tip, edited('tip'), { placeholder: D.tip })),
+      field('이런 분께', inp(p.forWho, v => p.forWho = v, { placeholder: '예: 속건조 있는 건성' }))));
   return h('div', { class: 'prod' },
     F.products.length > 1 ? h('button', { class: 'del', onclick: () => { F.products.splice(i, 1); keepScroll(); } }, '✕') : null,
     h('div', { class: 'row', style: { alignItems: 'flex-start' } }, img,
@@ -2079,27 +2372,16 @@ function prodCard(p, i) {
         h('div', { class: 'plabel' }, App.P.type === 'vs' ? ['제품 A', '제품 B'][i] || `제품 ${i + 1}` : `제품 ${i + 1}`),
         inp(p.brand, v => p.brand = v, { placeholder: '브랜드' }),
         inp(p.name, v => p.name = v, { placeholder: '제품명' }))),
-    h('div', { class: 'row', style: { marginTop: '8px' } },
-      h('select', { class: 'inp', onchange: e => { p.cat = e.target.value; keepScroll(); } }, Object.keys(G.CATEGORIES).map(c => h('option', { value: c, selected: p.cat === c }, c))),
-      inp(p.price, v => p.price = v, { inputmode: 'numeric', placeholder: '가격' }),
-      inp(p.where, v => p.where = v, { placeholder: '구매처' })),
-    more,
-    h('div', { style: { marginTop: '8px' } }, ptsInp),
-    listChips(p, 'pointsText', sugg),
-    h('div', { class: 'detailbox' },
-      h('div', { class: 'dtitle' }, '🔎 리뷰 디테일', h('span', { class: 'kbd' }, ' 많이 쓸수록 대본이 풍성해져요')),
-      ['lip', 'cheek', 'eye', 'base'].includes(g) ? [field('컬러 느낌 (무드 이름에 쓰여요)', inp(p.color, v => p.color = v, { placeholder: '예: 체리 핑크, 물먹 코랄' })),
-        h('div', { class: 'chips mini', style: { marginBottom: '8px' } }, ['핑크', '코랄', '로즈', '레드', '베이지', '라벤더', '브라운', '뮤트'].map(c => h('button', { class: 'chip' + ((p.color || '').includes(c) ? ' on' : ''), onclick: () => { p.color = (p.color || '').includes(c) ? p.color.replace(c, '').trim() : ((p.color ? p.color + ' ' : '') + c); keepScroll(); } }, c)))] : null,
-      ['skin', 'body', 'hair'].includes(g)
-        ? [field('주요 성분', inp(p.ingr, v => p.ingr = v, { placeholder: '예: 세라마이드, 판테놀' })), listChips(p, 'ingr', G.INGR_SUGGEST),
-           field('제형', inp(p.tex, v => p.tex = v, { placeholder: '예: 젤 크림, 쫀쫀' })), listChips(p, 'tex', G.TEX_SUGGEST[g] || [])]
-        : [field('제형 · 마무리감', inp(p.tex, v => p.tex = v, { placeholder: '예: 젤리, 글로시 / 세미매트' })), listChips(p, 'tex', G.TEX_SUGGEST[g] || []),
-           field('성분 (있으면)', inp(p.ingr, v => p.ingr = v, { placeholder: '예: 히알루론산, 시카' }))],
-      field('내 사용 후기 (쉼표로 여러 개)', ta(p.exp, v => p.exp = v, { rows: 2, placeholder: '예: 2주 쓰니까 아침 당김이 없어졌어요, 벌써 2통째' })),
-      h('div', { class: 'chips mini' }, G.EXP_SUGGEST.map(t => h('button', { class: 'chip', onclick: () => { p.exp = (p.exp ? p.exp.replace(/\s*$/, '') + ', ' : '') + t; keepScroll(); } }, '+ ' + t.trim()))),
-      field('아쉬운 점 (솔직 단점)', inp(p.con, v => p.con = v, { placeholder: '예: 향이 조금 있어요' })),
-      listChips(p, 'con', G.CON_SUGGEST),
-      field('나만의 꿀팁 (없으면 기본 꿀팁)', inp(p.tip, v => p.tip = v, { placeholder: '예: 바르고 3분 뒤 글로스 얹기' }))));
+    !p.aiFilled ? h('button', { class: 'btn sm aibtn', disabled: busy, onclick: () => photoFill(p) }, busy ? '찾는 중…' : '📷 사진 찍으면 정보 자동으로 채우기') : null,
+    p.summary ? h('div', { class: 'summary' }, '📦 ', h('span', { text: p.summary })) : null,
+    info,
+    h('div', { class: 'mystory' },
+      h('div', { class: 'dtitle' }, '💬 내 이야기'),
+      (() => { const b = micBtn(async t => { toast('정리하는 중…', 1500); await speechToFields(p, t); saveP(); keepScroll(); toast('말한 내용을 칸에 나눠 넣었어요'); }, '🎤 말로 한번에 이야기하기'); b.classList.add('voicebig'); return b; })(),
+      withMic(expTa),
+      h('div', { class: 'chips mini' }, D.exp.map(t => h('button', { class: 'chip', onclick: () => { p.exp = (p.exp ? p.exp.replace(/\s*$/, '') + ', ' : '') + t; keepScroll(); } }, '+ ' + t))),
+      h('details', { class: 'more', open: !!p.con }, h('summary', null, '아쉬운 점 (선택)'),
+        h('div', { style: { marginTop: '8px' } }, withMic(inp(p.con, v => p.con = v, { placeholder: '솔직 단점 한 가지' })), listChips(p, 'con', D.con)))));
 }
 function listChips(p, key, items) {
   const cur = (p[key] || '').split(',').map(x => x.trim()).filter(Boolean);
@@ -2122,32 +2404,30 @@ function bgPicker(type, color, onType, onColor) {
 function formStep3(page) {
   const P = App.P, F = P.form, D = F.disc, S = F.src;
   const rec = G.recommendFor(F);
-  app(page, guideTip('t3', '🎤', ['잘 눌리는 영상은 ', h('b', null, '“누가 추천했는지”'), '가 분명해요. 실제 있었던 이야기만 골라주세요. 없는 순위·지인을 지어내면 표시광고법 위반이 될 수 있어요.']));
-  const modes = [['me', '🙋‍♀️ 내 경험', '내가 써보고 반한 템'], ['person', '👩‍✈️ 지인 추천', '승무원·샵 원장님·직원 친구'], ['store', '🛍️ 매장에서', '올영·팝업에서 본 인기템'], ['data', '🏆 순위·조회수', '판매 1위·TOP3·품절템']];
-  const sec = h('div', { class: 'sec' }, h('h2', null, '이야기의 출처'),
+  const modes = [['me', '🙋‍♀️ 나', ''], ['person', '👩‍✈️ 지인', ''], ['store', '🛍️ 매장', ''], ['data', '🏆 순위', '']];
+  const sec = h('div', { class: 'sec' }, h('h2', null, '누가 추천했나요?'), h('p', { class: 'kbd', style: { margin: '-4px 0 10px' } }, '실제 있었던 일만 골라요'),
     h('div', { class: 'srcgrid' }, modes.map(([id, n, d]) => h('button', { class: 'srccard' + (S.mode === id ? ' on' : ''), onclick: () => { S.mode = id; if (id === 'me') S.who = ''; keepScroll(); } }, h('b', null, n), h('span', null, d)))));
   if (S.mode !== 'me') app(sec,
     field({ person: '누구 추천인가요?', store: '어디서 봤나요?', data: '어떤 순위·기록인가요?' }[S.mode], inp(S.who, v => S.who = v, { placeholder: { person: '예: 승무원 조카', store: '예: 홍대 올영', data: '예: 올영 립 판매순위 TOP3' }[S.mode] })),
     h('div', { class: 'chips mini' }, (G.SOURCE_PRESETS[S.mode] || []).map(x => h('button', { class: 'chip' + (S.who === x ? ' on' : ''), onclick: () => { S.who = x; keepScroll(); } }, x))));
-  app(page, sec, h('div', { class: 'sec' }, h('h2', null, '누가 보면 좋을까요?'),
-    field('타깃', chipGroup(G.TARGET_PRESETS, F.target, v => { F.target = v; keepScroll(); }, { toggle: true })),
-    field('피부 타입', chipGroup(G.SKIN_TYPES, F.skin, v => { F.skin = v; keepScroll(); }, { toggle: true, rec: rec.skin })),
-    field('고민', chipGroup(G.CONCERNS, F.concern, v => { F.concern = v; keepScroll(); }, { toggle: true, rec: rec.concern })),
-    field('퍼스널 컬러', chipGroup(G.TONES, F.tone, v => { F.tone = v; keepScroll(); }, { toggle: true, rec: rec.tone }))),
-    h('div', { class: 'sec' }, h('h2', null, '말투 · 분위기'),
-      field('AI 음성 · 캡션 말투', seg([['chatty', '💬 수다 언니톤'], ['clean', '📝 깔끔 정보톤']], F.voiceTone, v => { F.voiceTone = v; keepScroll(); })),
-      h('p', { class: 'kbd', style: { margin: '-4px 0 12px' } }, F.voiceTone === 'clean' ? '“~예요” 존댓말로 깔끔하게 설명해요.' : '“아니 자기들~ 내 승무원 조카가…” 처럼 빠르고 친근한 썰 말투예요.'),
-      field('분위기 (자막·섬네일 색)', chipGroup(G.MOODS, F.mood, v => { F.mood = v; keepScroll(); }, { pink: true }))),
+  app(page, sec, h('div', { class: 'sec' }, h('h2', null, '타깃'),
+    field('', chipGroup(G.TARGET_PRESETS, F.target, v => { F.target = v; keepScroll(); }, { toggle: true })),
+),
     h('div', { class: 'sec' },
-      field('광고 · 협찬 표기', seg([['own', '내돈내산'], ['gift', '제품제공'], ['ad', '광고'], ['none', '없음']], D.mode, v => { D.mode = v; keepScroll(); })),
+      field('광고 표기', seg([['own', '내돈내산'], ['gift', '제품제공'], ['ad', '광고'], ['none', '없음']], D.mode, v => { D.mode = v; keepScroll(); })),
       (D.mode === 'gift' || D.mode === 'ad') ? h('div', { class: 'row' }, inp(D.brand, v => D.brand = v, { placeholder: '브랜드명' }), inp(D.brandTag, v => D.brandTag = v, { placeholder: '@브랜드계정' })) : null,
       h('div', { class: 'toggle-row', style: { marginTop: '14px' } },
-        h('div', null, h('b', null, '💬 댓글 유도 (정보 DM)'), h('div', { class: 'kbd' }, '“댓글에 ‘정보’ 남기면 DM 드려요” 컷·캡션·답장')),
+        h('div', null, h('b', null, '💬 댓글 → 정보 DM')),
         h('input', { type: 'checkbox', class: 'sw', checked: P.dm.on, onchange: e => { P.dm.on = e.target.checked; keepScroll(); } })),
       P.dm.on ? h('div', { class: 'row', style: { marginTop: '8px' } }, inp(P.dm.kw, v => P.dm.kw = v.replace(/['‘’"]/g, ''), { placeholder: '댓글 키워드', style: { flex: '0 0 38%' } }),
         h('select', { class: 'inp', onchange: e => P.dm.style = e.target.value }, G.DM_STYLES.map(x => h('option', { value: x.id, selected: P.dm.style === x.id }, x.name)))) : null),
-    h('details', { class: 'sec more' }, h('summary', null, '더 설정 (컷 수 · 속도 · 시즌 · 할인코드)'),
+    h('details', { class: 'sec more' }, h('summary', null, '더 설정'),
       h('div', { style: { marginTop: '10px' } },
+        field('피부 타입', chipGroup(G.SKIN_TYPES, F.skin, v => { F.skin = v; keepScroll(); }, { toggle: true, rec: rec.skin })),
+        field('고민', chipGroup(G.CONCERNS, F.concern, v => { F.concern = v; keepScroll(); }, { toggle: true, rec: rec.concern })),
+        field('퍼스널 컬러', chipGroup(G.TONES, F.tone, v => { F.tone = v; keepScroll(); }, { toggle: true, rec: rec.tone })),
+        field('말투', seg([['chatty', '💬 수다톤'], ['clean', '📝 정보톤']], F.voiceTone, v => { F.voiceTone = v; keepScroll(); })),
+        field('분위기', chipGroup(G.MOODS, F.mood, v => { F.mood = v; keepScroll(); }, { pink: true })),
         field('컷 수', seg([['short', '10컷'], ['normal', '12컷'], ['long', '15컷']], F.length, v => { F.length = v; keepScroll(); })),
         field('전개 속도', seg([['fast', '⚡ 빠르게'], ['normal', '보통']], P.pace, v => { P.pace = v; keepScroll(); })),
         field('시즌 / 이벤트', chipGroup(G.SEASONS.map(x => x.id === 'auto' ? { id: 'auto', name: '자동 · ' + G.resolveSeason('auto').name } : x), F.season, v => { F.season = v; keepScroll(); })),
@@ -2233,7 +2513,9 @@ function renderPlan() {
     h('div', { class: 'tabs' }, [['hook', '후킹'], ['script', '대본'], ['music', '음악']].map(([id, n]) => h('button', { class: App.planTab === id ? 'on' : '', onclick: () => { App.planTab = id; render(); } }, n))));
   const page = h('div', { class: 'page' });
   ({ hook: planHook, script: planScript, music: planMusic })[App.planTab](page);
-  app(r, page, h('div', { class: 'bottombar' }, h('button', { class: 'btn', onclick: () => { P.stage = 'studio'; saveP(); App.cutIdx = 0; go('studio'); } }, '🎥 촬영하러 가기')));
+  app(r, page, h('div', { class: 'bottombar' }, P.mode === 'auto'
+    ? h('button', { class: 'btn', onclick: () => { saveP(); go('auto'); } }, '🪄 영상 올리기')
+    : h('button', { class: 'btn', onclick: () => { P.stage = 'studio'; saveP(); App.cutIdx = 0; go('studio'); } }, '🎥 촬영하러 가기')));
 }
 function planHook(page) {
   const P = App.P;
@@ -2242,21 +2524,20 @@ function planHook(page) {
   const redraw = async () => { await pl.loadImages(); await ensureFonts([[P.cover.font, P.hook], ['Noto Sans KR', P.sub || ''], ['Gowun Dodum', App.settings.handle]]); renderCover(canvas, P, pl.imgs); };
   redraw();
   const F = P.form, p0 = F.products.find(p => p.name || p.brand) || F.products[0];
-  app(page, guideTip('t4', '🪄', [h('b', null, '1줄은 누가/어디서, 2줄은 무드 이름'), '이 잘 눌리는 공식이에요. 마음에 드는 걸 누르면 섬네일에 바로 들어가요.']));
   const moods = [...new Set([F.moodName].concat(G.moodOptions(p0)))].filter(Boolean);
-  app(page, h('div', { class: 'sec' }, h('h2', null, '🎀 무드 이름'), h('p', { class: 'hint' }, '“물복숭아 블러셔”처럼 제품을 한마디로 부르는 이름이에요. 후킹 2줄에 들어가요.'),
+  app(page, h('div', { class: 'sec' }, h('h2', null, '🎀 무드 이름'),
     h('div', { class: 'chips' }, moods.map(m => h('button', { class: 'chip pink' + (F.moodName === m ? ' on' : ''), onclick: () => { F.moodName = m; parsePoints(); P.hooks = G.generateHooks(P.type, G.makeVars(F), 8); setHook(P.hooks[0].text); buildScript(); saveP(); keepScroll(); } }, m))),
-    h('div', { style: { height: '8px' } }), inp(F.moodName, v => { F.moodName = v; saveP(); }, { placeholder: '직접 쓰기 (예: 형광등 토끼혀 립)', onchange: () => { P.hooks = G.generateHooks(P.type, G.makeVars(F), 8); buildScript(); saveP(); keepScroll(); } })));
-  const list = h('div', { class: 'sec' }, h('h2', null, '후킹 멘트 고르기'), h('p', { class: 'hint' }, '첫 1.5초에 스크롤을 멈추게 할 문장. 섬네일과 첫 컷에 같이 들어가요.'));
+    h('div', { style: { height: '8px' } }), inp(F.moodName, v => { F.moodName = v; saveP(); }, { placeholder: '직접 쓰기', onchange: () => { P.hooks = G.generateHooks(P.type, G.makeVars(F), 8); buildScript(); saveP(); keepScroll(); } })));
+  const list = h('div', { class: 'sec' }, h('h2', null, '후킹'));
   P.hooks.forEach(o => app(list, h('button', { class: 'hookopt' + (P.hook === o.text ? ' on' : ''), onclick: () => { setHook(o.text); keepScroll(); } }, h('span', { class: 'k' }, o.kind), h('span', { class: 't' }, o.text))));
   app(list, h('div', { class: 'row', style: { marginTop: '4px' } },
     h('button', { class: 'btn sm ghost', onclick: () => { parsePoints(); P.hooks = G.generateHooks(P.type, G.makeVars(P.form), 8); saveP(); keepScroll(); } }, '↻ 다른 후킹'),
     h('button', { class: 'btn sm ghost', onclick: () => editHookSheet(redraw) }, '✏️ 직접 쓰기')));
   app(page, list, h('div', { class: 'sec' }, h('div', { class: 'coverrow' }, h('div', { class: 'stage xs' }, canvas),
     h('div', { style: { flex: 1, display: 'grid', gap: '8px', alignContent: 'start' } },
-      h('b', null, '섬네일'), h('span', { class: 'kbd' }, '피드 그리드에 보이는 첫 화면'),
+      h('b', null, '섬네일'),
       h('button', { class: 'btn sm ghost', onclick: () => coverSheet(redraw) }, '🎨 꾸미기'),
-      h('label', { class: 'check', style: { fontSize: '13px' } }, h('input', { type: 'checkbox', checked: P.cover.inVideo, onchange: e => { P.cover.inVideo = e.target.checked; saveP(); } }), '영상 맨 앞에 0.8초 넣기')))));
+      h('label', { class: 'check', style: { fontSize: '13px' } }, h('input', { type: 'checkbox', checked: P.cover.inVideo, onchange: e => { P.cover.inVideo = e.target.checked; saveP(); } }), '영상 앞에 넣기')))));
 }
 function editHookSheet(redraw) {
   const P = App.P;
@@ -2286,14 +2567,13 @@ function planScript(page) {
   const total = P.cuts.reduce((a, c) => a + c.d, 0);
   const voSec = G.voSeconds(fullScript('vo'));
   app(page, h('div', { class: 'sec copybox' },
-    h('div', { class: 'row', style: { alignItems: 'center' } }, h('div', { style: { flex: 1 } }, h('b', null, '🎙 AI 음성 대본'), h('div', { class: 'kbd' }, `읽는 시간 약 ${voSec}초 / 영상 ${total.toFixed(0)}초 ${voSec > total * 1.1 ? '· 조금 길어요' : '· 딱 맞아요'}`)),
+    h('div', { class: 'row', style: { alignItems: 'center' } }, h('div', { style: { flex: 1 } }, h('b', null, '🎙 AI 음성 대본'), h('div', { class: 'kbd' }, `약 ${voSec}초`)),
       h('button', { class: 'btn sm', onclick: () => copyText(fullScript('vo')) }, '전체 복사')),
     h('div', { class: 'row', style: { marginTop: '8px' } },
       h('button', { class: 'btn sm ghost', onclick: () => copyText(fullScript('line')) }, '대사 복사'),
       h('button', { class: 'btn sm ghost', onclick: () => copyText(fullScript('cap')) }, '자막 복사')),
-    h('button', { class: 'btn sm', style: { marginTop: '8px', width: '100%', background: '#fff', color: '#111' }, onclick: () => voiceSheet(keepScroll) }, (() => { const V = voiceCfg(P), st = voStatus(P); return V.mode === 'ai' ? `🎙 AI 음성 넣기 · ${st.done}/${st.total}컷 완료` : V.mode === 'file' ? `🎙 음성 파일: ${V.fileName || '없음'}` : '🎙 대본대로 AI 음성 깔기'; })()),
-    h('p', { class: 'kbd', style: { margin: '8px 0 0', lineHeight: 1.5 } }, '자막 = 화면 글자 · 대사 = 직접 말할 때 · AI 음성 = 영상에 깔리는 내레이션')));
-  app(page, guideTip('t5', '🎬', ['한 컷 = 한 동작이에요. 눌러서 자막·대사·AI 음성을 고칠 수 있어요. 🎙 줄이 영상에 깔리는 내레이션이에요.']));
+
+));
   P.cuts.forEach((c, i) => {
     const open = App.openCut === i;
     const row = h('div', { class: 'cutrow' + (open ? ' open' : '') },
@@ -2303,11 +2583,11 @@ function planScript(page) {
         h('span', { class: 'chev' }, open ? '⌃' : '⌄')));
     if (open) app(row, h('div', { class: 'cutbody' },
       h('div', { class: 'shot' }, '🎥 ', h('span', { text: c.shot })),
-      field('자막 (화면 큰 글씨)', ta(c.cap, v => { c.cap = v; if (c.hook) P.hook = v; saveP(); }, { rows: 2 })),
-      field('정보 (작은 글씨 · 가격/호수/성분)', inp(c.sub, v => { c.sub = v; saveP(); })),
-      field('대사 (직접 말할 때)', ta(c.line, v => { c.line = v; saveP(); }, { rows: 1 })),
-      field('AI 음성 대본', ta(c.vo, v => { c.vo = v; saveP(); }, { rows: 2, placeholder: '비우면 이 컷은 음성 없이 넘어가요' })),
-      h('div', { class: 'row' }, field('길이(초)', h('input', { class: 'inp', type: 'number', step: '0.1', min: '0.5', max: '15', value: c.d, oninput: e => { c.d = Math.max(0.5, +e.target.value || 1.5); saveP(); } })), field('촬영 가이드', inp(c.shot, v => { c.shot = v; saveP(); }))),
+      field('자막', ta(c.cap, v => { c.cap = v; if (c.hook) P.hook = v; saveP(); }, { rows: 2 })),
+      field('작은 글씨', inp(c.sub, v => { c.sub = v; saveP(); })),
+      field('대사', ta(c.line, v => { c.line = v; saveP(); }, { rows: 1 })),
+      field('AI 음성', ta(c.vo, v => { c.vo = v; saveP(); }, { rows: 2 })),
+      h('div', { class: 'row' }, field('길이(초)', h('input', { class: 'inp', type: 'number', step: '0.1', min: '0.5', max: '15', value: c.d, oninput: e => { c.d = Math.max(0.5, +e.target.value || 1.5); saveP(); } })), field('촬영', inp(c.shot, v => { c.shot = v; saveP(); }))),
       h('div', { class: 'row' },
         h('button', { class: 'btn sm ghost', onclick: () => { if (i > 0) { [P.cuts[i - 1], P.cuts[i]] = [P.cuts[i], P.cuts[i - 1]]; App.openCut = i - 1; saveP(); keepScroll(); } } }, '↑ 위로'),
         h('button', { class: 'btn sm ghost', onclick: () => { if (i < P.cuts.length - 1) { [P.cuts[i + 1], P.cuts[i]] = [P.cuts[i], P.cuts[i + 1]]; App.openCut = i + 1; saveP(); keepScroll(); } } }, '↓ 아래로'),
@@ -2357,7 +2637,7 @@ function renderStudio() {
   const P = App.P, r = root();
   if (App.cutIdx >= P.cuts.length) App.cutIdx = P.cuts.length - 1;
   app(r, topbar('촬영 · 편집', `${P.cuts.filter(c => c.clip).length}/${P.cuts.length}컷 · ${P.cuts.reduce((a, c) => a + c.d, 0).toFixed(1)}초`, backBtn(() => { saveP(); go('plan'); }),
-    h('button', { class: 'btn sm pink', onclick: () => { saveP(true); go('export'); } }, '완성 →')));
+    h('button', { class: 'btn sm pink', onclick: () => { saveP(true); go('voice'); } }, '다음 →')));
   const page = h('div', { class: 'page', style: { paddingTop: 0 } });
   const canvas = h('canvas', { width: 540, height: 960 });
   const pl = new Player(P, canvas); App.player = pl;
@@ -2377,11 +2657,13 @@ function renderStudio() {
   setTimeout(() => { const on = tl.querySelector('.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' }); }, 0);
 
   const c = P.cuts[App.cutIdx];
-  app(page, guideTip('t6', '📷', ['아래에서 컷을 고르고 ', h('b', null, '📷 촬영'), ' 또는 ', h('b', null, '🎞 앨범'), '으로 채워요. 다 못 채워도 괜찮아요. 빈 컷은 노트 배경+자막으로 나가요.']));
+  app(page, h('button', { class: 'btn sm ghost autobtn', onclick: () => go('auto') }, '🪄 찍어둔 영상으로 자동 편집'));
   app(page, h('div', { class: 'sec cutcard' },
     h('div', { class: 'row', style: { alignItems: 'center', marginBottom: '6px' } }, h('b', { style: { flex: 1 } }, `${App.cutIdx + 1}. ${c.role}`), h('span', { class: 'kbd' }, `${c.d.toFixed(1)}초`)),
-    h('div', { class: 'shot' }, '🎥 ', h('span', { text: c.shot })),
-    c.line ? h('div', { class: 'kbd', style: { margin: '6px 0 0' } }, '🗣 ', h('span', { text: c.line })) : null,
+    c.vo ? h('div', { class: 'saybox' }, h('small', null, '🎙 이 컷에 나오는 말'), h('div', { text: c.vo })) : null,
+    h('div', { class: 'shot' }, h('small', null, '🎥 찍을 장면'), h('div', { text: c.shot || '자유롭게' })),
+    h('div', { class: 'kbd', style: { margin: '6px 0 0' } }, '자막: ', h('span', { text: (c.cap || '').replace(/\n/g, ' ') })),
+    c.prevText ? h('button', { class: 'btn sm ghost', style: { marginTop: '6px' }, onclick: () => { Object.assign(c, c.prevText); c.prevText = null; saveP(); render(); } }, '↺ 원래 멘트로') : null,
     h('div', { class: 'actions' },
       h('button', { class: 'btn sm', onclick: () => openCamera(App.cutIdx) }, '📷 촬영'),
       h('button', { class: 'btn sm ghost', onclick: () => fromGallery(App.cutIdx) }, '🎞 앨범'),
@@ -2421,10 +2703,10 @@ function toolText(box, c) {
   app(box, field('큰 자막', ta(c.cap, v => { c.cap = v; if (c.hook) P.hook = v; saveP(); refreshStill(); }, { rows: 2 })),
     h('div', { class: 'chips mini', style: { marginBottom: '10px' } }, ['✨', '💗', '🫶', '👀', '🔥', '❄️', '🎄', '💸', '📌', '‼️'].map(e => h('button', { class: 'chip', onclick: () => { c.cap += e; saveP(); retool(); } }, e))),
     textBgRow(c),
-    field('작은 정보 (가격 · 호수 · 성분)', inp(c.sub, v => { c.sub = v; saveP(); refreshStill(); })),
+    field('작은 글씨', inp(c.sub, v => { c.sub = v; saveP(); refreshStill(); })),
     h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!c.label, onchange: e => { c.label = e.target.checked; if (c.label && !c.lab) c.lab = defaultLab(); saveP(); retool(); } }), '제품 라벨 박스'),
     c.label ? inp(c.lab, v => { c.lab = v; saveP(); refreshStill(); }) : null,
-    h('details', { class: 'more', style: { marginTop: '10px' } }, h('summary', null, '대사 · AI 음성 보기'),
+    h('details', { class: 'more', style: { marginTop: '10px' } }, h('summary', null, '대사 · AI 음성'),
       field('대사', ta(c.line, v => { c.line = v; saveP(); }, { rows: 1 })), field('AI 음성', ta(c.vo, v => { c.vo = v; saveP(); }, { rows: 2 }))));
 }
 function defaultLab() { const p = App.P.form.products.find(x => x.name || x.brand) || {}; const pv = G.prodVars(p); return [pv.BN, p.sale ? G.won(p.sale) : G.won(p.price)].filter(Boolean).join(' · '); }
@@ -2463,11 +2745,11 @@ function toolSound(box, c) {
   const rng = (label, key, max) => { const lab = h('label', { text: `${label} ${Math.round(P.audio[key] * 100)}%` }); return h('div', { class: 'field' }, lab, h('input', { type: 'range', min: 0, max, step: 0.05, value: P.audio[key], oninput: e => { P.audio[key] = +e.target.value; lab.textContent = `${label} ${Math.round(P.audio[key] * 100)}%`; saveP(); } })); };
   const V = voiceCfg(P), st = voStatus(P);
   app(box,
-    h('button', { class: 'btn sm', style: { width: '100%', marginBottom: '12px' }, onclick: () => voiceSheet(async () => { if (App.player) await App.player.loadVoice(); render(); }) },
-      V.mode === 'ai' ? `🎙 AI 음성 ${st.done}/${st.total}컷 · 설정` : V.mode === 'file' ? `🎙 음성 파일: ${V.fileName || '없음'}` : '🎙 대본대로 AI 음성 깔기'),
-    c.voKey && c.voFor === c.vo ? h('button', { class: 'btn sm ghost', style: { marginBottom: '10px' }, onclick: async () => { const b = await AudioEng.decode(c.voKey); if (b) AudioEng.play(b, AudioEng.ensure().currentTime + 0.05, 0, null, V.vol || 1); } }, `▶︎ 이 컷 음성 듣기 (${c.voDur || ''}초)`) : null,
+    h('button', { class: 'btn sm', style: { width: '100%', marginBottom: '12px' }, onclick: () => go('voice') },
+      V.mode === 'ai' ? `🎙 AI 음성 ${st.done}/${st.total}컷 · 설정` : V.mode === 'file' ? `🎙 음성 파일: ${V.fileName || '없음'}` : '🎙 AI 음성 넣기'),
+    c.voKey && c.voFor === voSig(c) ? h('button', { class: 'btn sm ghost', style: { marginBottom: '10px' }, onclick: async () => { const b = await AudioEng.decode(c.voKey); if (b) AudioEng.play(b, AudioEng.ensure().currentTime + 0.05, 0, null, V.vol || 1); } }, `▶︎ 이 컷 음성 듣기 (${c.voDur || ''}초)`) : null,
     field('이 컷 효과음', chipGroup(Object.entries(SFX).map(([id, name]) => ({ id, name })), c.sfx || 'none', v => { c.sfx = v; saveP(); AudioEng.sfx(v, AudioEng.ensure().currentTime + 0.02, P.audio.sfxVol); retool(); })),
-    c.clip && c.clip.kind === 'video' ? h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: c.vol !== 0, onchange: e => { c.vol = e.target.checked ? 1 : 0; saveP(); } }), '이 컷 원본 소리 (말소리·ASMR)') : null,
+    c.clip && c.clip.kind === 'video' ? h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: c.vol !== 0, onchange: e => { c.vol = e.target.checked ? 1 : 0; saveP(); } }), '이 컷 원본 소리') : null,
     field('배경음악', bgmPicker(retool)),
     rng('배경음악', 'bgmVol', 1), rng('원본 소리', 'orig', 1.5), rng('효과음', 'sfxVol', 1.2));
 }
@@ -2481,32 +2763,76 @@ function toolFx(box, c) {
 function toolTime(box, c) {
   const md = c.clip && c.clip.kind === 'video' ? (c.clip.mediaDur || 0) : 0;
   const lab = h('label', { text: `컷 길이 ${c.d.toFixed(1)}초` });
-  app(box, h('div', { class: 'field' }, lab, h('input', { type: 'range', min: 0.5, max: Math.max(6, md || 0), step: 0.1, value: c.d, oninput: e => { c.d = +e.target.value; lab.textContent = `컷 길이 ${c.d.toFixed(1)}초`; saveP(); } })));
+  app(box, h('div', { class: 'field' }, lab, h('input', { type: 'range', min: 0.5, max: Math.max(6, md || 0), step: 0.1, value: c.d, oninput: e => { c.d = +e.target.value; lab.textContent = `컷 길이 ${c.d.toFixed(1)}초`; saveP(); }, onchange: () => { fitVo(c); saveP(); } })));
   if (md) { const l2 = h('label', { text: `시작 지점 ${(c.trimIn || 0).toFixed(1)}초 / 원본 ${md.toFixed(1)}초` });
     app(box, h('div', { class: 'field' }, l2, h('input', { type: 'range', min: 0, max: Math.max(0, md - 0.3), step: 0.1, value: c.trimIn || 0, oninput: e => { c.trimIn = +e.target.value; l2.textContent = `시작 지점 ${c.trimIn.toFixed(1)}초 / 원본 ${md.toFixed(1)}초`; saveP(); refreshStill(30); }, onchange: () => { c.thumb = null; } })));
-  } else app(box, h('p', { class: 'kbd' }, '영상을 넣으면 시작 지점을 고를 수 있어요.'));
+  } else {}
   app(box, h('button', { class: 'btn sm ghost', onclick: () => { App.P.cuts.forEach(x => x.d = Math.max(0.8, Math.round(x.d * 0.85 * 10) / 10)); saveP(); toast('전체 컷을 15% 빠르게 했어요'); render(); } }, '⚡ 전체 더 빠르게'));
 }
 function toolOver(box) {
   const P = App.P, O = P.overlays;
   const ck = (key, label) => h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: !!O[key], onchange: e => { O[key] = e.target.checked; if (key === 'showTitle' && O.showTitle && !O.title) O.title = autoTitle(); saveP(); retool(); } }), label);
-  app(box, ck('watermark', `워터마크 ${App.settings.handle || ''}`), ck('badge', `광고·제품제공 배지${badgeText(P) ? ' (“' + badgeText(P) + '”)' : ' (내돈내산은 표시 안 함)'}`), ck('sub', '작은 정보 글씨'), ck('label', '제품 라벨 박스'),
+  app(box, ck('watermark', `워터마크 ${App.settings.handle || ''}`), ck('badge', '광고 배지'), ck('sub', '작은 정보 글씨'), ck('label', '제품 라벨 박스'),
     O.label ? h('div', { class: 'toolrow', style: { margin: '4px 0 8px' } }, ['#ffd6e5', '#ffffff', '#f3ff52', '#e3f0ff', '#f3e6d3', '#c9f2c7'].map(col => h('button', { class: 'swatch' + (O.labelColor === col ? ' on' : ''), style: { background: col }, onclick: () => { O.labelColor = col; saveP(); retool(); } }))) : null,
     ck('showTitle', '상단 고정 제목'), O.showTitle ? inp(O.title, v => { O.title = v; saveP(); refreshStill(); }) : null,
-    h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: P.ending.on, onchange: e => { P.ending.on = e.target.checked; saveP(); retool(); } }), '엔딩 카드 (마지막 1.5초, 핸들 + 팔로우 문구)'),
-    P.ending.on ? inp(P.ending.text, v => { P.ending.text = v; saveP(); }) : h('p', { class: 'kbd' }, '엔딩 카드를 끄면 마지막 0.4초가 부드럽게 어두워지며 끝나요.'));
+    h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: P.ending.on, onchange: e => { P.ending.on = e.target.checked; saveP(); retool(); } }), '엔딩 카드'),
+    P.ending.on ? inp(P.ending.text, v => { P.ending.text = v; saveP(); }) : null);
 }
 function autoTitle() { const P = App.P, F = P.form; const p = F.products.find(x => x.name || x.brand) || {}; const tag = [F.tone, F.skin && F.skin + ' 피부'].filter(Boolean).join(' '); return `[${tag ? tag + ' 추천' : G.TYPES.find(t => t.id === P.type).name}] ${[p.brand, p.name].filter(Boolean).join(' - ')}`; }
 
 // ---------- 미디어 넣기 ----------
-async function setClip(idx, blob, kind) {
+async function setClip(idx, blob, kind, recSec) {
   const c = App.P.cuts[idx];
-  if (c.clip) DB.del('blobs', c.clip.key).catch(() => { });
-  c.clip = { key: await putBlob(blob), kind }; c.trimIn = 0; c.thumb = null;
+  if (c.clip && !keyInUse(c.clip.key, c)) DB.del('blobs', c.clip.key).catch(() => { });
+  c.clip = { key: await putBlob(blob), kind }; c.trimIn = 0; c.thumb = null; c.cont = false;
   if (App.player) await App.player.loadCut(c);
+  if (recSec) { const md = c.clip.mediaDur && isFinite(c.clip.mediaDur) ? c.clip.mediaDur : recSec; c.d = Math.max(0.5, Math.round(Math.min(md, 90) * 10) / 10); }
   saveP(true);
 }
-async function fromGallery(idx) { const f = await pickFile('video/*,image/*'); if (!f) return; const kind = f.type.startsWith('image') ? 'image' : 'video'; toast('불러오는 중…', 1200); await setClip(idx, kind === 'image' ? await shrinkImage(f, 1600) : f, kind); render(); }
+async function fromGallery(idx) { const f = await pickFile('video/*,image/*'); if (!f) return; if (!f.type.startsWith('image')) return trimSheet(idx, f); toast('불러오는 중…', 1200); await setClip(idx, await shrinkImage(f, 1600), 'image'); render(); }
+// 앨범 영상: 쓸 구간 고르기 → 그 장면에 맞게 자막·멘트 바꾸기
+function trimSheet(idx, file) {
+  const P = App.P, c = P.cuts[idx];
+  const url = URL.createObjectURL(file);
+  const v = h('video', { src: url, playsInline: true, muted: true, autoplay: true, class: 'trimvid' }); v.setAttribute('playsinline', '');
+  let st = 0, len = 2, dur = 0, scene = G.sceneOfRole(c.role), rewrite = !c.hook;
+  const labS = h('label'), labL = h('label');
+  const sS = h('input', { type: 'range', min: 0, max: 1, step: 0.1, value: 0 }), sL = h('input', { type: 'range', min: 0.5, max: 15, step: 0.1, value: 2 });
+  const upd = () => { labS.textContent = `시작 ${st.toFixed(1)}초`; labL.textContent = `길이 ${len.toFixed(1)}초`; };
+  v.addEventListener('loadedmetadata', () => { dur = v.duration || 0; sS.max = Math.max(0, dur - 0.5); sL.max = Math.max(0.5, Math.min(15, dur)); len = Math.min(dur, Math.max(c.d, 2)); sL.value = len; upd(); });
+  v.addEventListener('timeupdate', () => { if (v.currentTime > st + len || v.currentTime < st - 0.2) v.currentTime = st; });
+  sS.oninput = () => { st = +sS.value; if (st + len > dur) { len = Math.max(0.5, dur - st); sL.value = len; } v.currentTime = st; upd(); };
+  sL.oninput = () => { len = Math.min(+sL.value, Math.max(0.5, dur - st)); upd(); };
+  const chips = h('div');
+  const drawChips = () => { chips.innerHTML = ''; chips.append(chipGroup(G.SCENES.map(x => ({ id: x.id, name: x.name })), scene, id => { scene = id; drawChips(); })); };
+  drawChips(); upd();
+  const ck = h('input', { type: 'checkbox', checked: rewrite, onchange: e => rewrite = e.target.checked });
+  const close = sheet(`컷 ${idx + 1}에 넣을 부분`, h('div', null, v,
+    h('div', { class: 'field' }, labS, sS), h('div', { class: 'field' }, labL, sL),
+    field('어떤 장면이에요?', chips),
+    h('label', { class: 'check' }, ck, '자막 · 멘트를 이 장면에 맞게 바꾸기'),
+    h('button', { class: 'btn pink', style: { marginTop: '8px' }, onclick: async () => {
+      close(); toast('넣는 중…', 1200);
+      await setClip(idx, file, 'video'); c.trimIn = Math.round(st * 10) / 10; c.d = Math.round(len * 10) / 10; c.thumb = null;
+      if (rewrite) {
+        parsePoints();
+        const prods = P.form.products.filter(x => x.name || x.brand); const m = /^(\d) /.exec(c.role); const pr = prods[m ? +m[1] - 1 : 0] || prods[0] || {};
+        const r = G.sceneCut(scene, pr, G.makeVars(Object.assign({}, P.form, { dm: P.dm })), c.d);
+        c.prevText = { cap: c.cap, vo: c.vo, line: c.line, shot: c.shot };
+        Object.assign(c, { cap: r.cap || c.cap, vo: r.vo, line: r.line, shot: r.shot || c.shot });
+      } else fitVo(c);
+      if (App.player) { App.player.media.delete(c.id); await App.player.loadCut(c); }
+      saveP(true); render(); toast(rewrite ? '이 장면에 맞게 멘트를 바꿨어요' : `컷 ${idx + 1} 저장 ✅`);
+    } }, '이 부분 쓰기')), () => URL.revokeObjectURL(url));
+}
+// 컷 길이에 맞게 말 줄이기 (길어지면 원래대로)
+function fitVo(c) {
+  const full = c.voFull || c.vo || ''; if (!full) return;
+  let vo = full;
+  while (G.voSeconds(vo) > c.d + 0.4) { const k = vo.slice(0, -1).search(/[,.!?~](?=[^,.!?~]*$)/); if (k < 5) break; vo = vo.slice(0, k + 1); }
+  if (vo !== full) c.voFull = full; else delete c.voFull;
+  c.vo = vo;
+}
 async function fromProductPhoto(idx) {
   const ps = App.P.form.products.filter(p => p.imgKey);
   if (!ps.length) { toast('제품 사진이 없어서 앨범을 열어요'); return fromGallery(idx); }
@@ -2521,22 +2847,22 @@ async function openCamera(idx) {
   if (App.player) App.player.stop(); closeTool();
   const faceShot = s => /얼굴|셀카|정면|맨얼굴|쌩얼|거울|손 흔들|시선|리액션|미소/.test(s || '');
   let facing = faceShot(c.shot) ? 'user' : 'environment';
-  let stream = null, recorder = null, chunks = [], recording = false, timer = null, countdown = true, autoStop = true;
+  let stream = null, recorder = null, chunks = [], recording = false, timer = null, countdown = true, autoStop = false, recT = 0;
   const video = h('video', { playsInline: true, muted: true, autoplay: true }); video.setAttribute('playsinline', '');
   const bar = h('div', { class: 'bar', style: { width: '0' } }), countEl = h('div', { class: 'count' });
   const promRole = h('div', { class: 'r' }), promLine = h('div', { class: 'l' }), promShot = h('div', { class: 's' });
   const recBtn = h('button', { class: 'rec', 'aria-label': '녹화' }, h('i'));
   const cdBtn = h('button', { class: 'cbtn', style: { fontSize: '13px' } }, '3초');
-  const autoBtn = h('button', { class: 'cbtn', style: { fontSize: '12px' } }, '자동');
+  const autoBtn = h('button', { class: 'cbtn', style: { fontSize: '12px' } }, '제한없음');
   const wrap = h('div', { class: 'cam' }, video,
     h('div', { class: 'guide' }, h('i', { style: { left: '33.3%', top: 0, bottom: 0, width: '1px' } }), h('i', { style: { left: '66.6%', top: 0, bottom: 0, width: '1px' } }), h('i', { style: { top: '33.3%', left: 0, right: 0, height: '1px' } }), h('i', { style: { top: '66.6%', left: 0, right: 0, height: '1px' } })),
     bar, countEl,
     h('div', { class: 'ctop' }, h('button', { class: 'cbtn', onclick: () => close() }, '✕'), h('div', { class: 'prompter' }, promRole, promLine, h('div'), promShot), h('button', { class: 'cbtn', onclick: () => { facing = facing === 'user' ? 'environment' : 'user'; start(); } }, '⟲')),
     h('div', { class: 'cbot' }, h('div', { style: { display: 'flex', gap: '10px' } }, cdBtn, autoBtn), recBtn, h('button', { class: 'cbtn', onclick: async () => { close(); await fromGallery(idx); } }, '🎞')));
-  const setPrompt = () => { c = P.cuts[idx]; promRole.textContent = `컷 ${idx + 1}/${P.cuts.length} · ${c.role} · ${c.d.toFixed(1)}초`; promLine.textContent = c.line || c.cap || ''; promShot.textContent = '🎥 ' + (c.shot || '') + (c.cap ? `  ·  자막: ${c.cap.replace(/\n/g, ' ')}` : ''); };
+  const setPrompt = () => { c = P.cuts[idx]; promRole.textContent = `컷 ${idx + 1}/${P.cuts.length} · ${c.role}`; promLine.textContent = c.vo || c.line || c.cap || ''; promShot.textContent = '🎥 ' + (c.shot || ''); };
   setPrompt();
   cdBtn.onclick = () => { countdown = !countdown; cdBtn.textContent = countdown ? '3초' : '바로'; };
-  autoBtn.onclick = () => { autoStop = !autoStop; autoBtn.textContent = autoStop ? '자동' : '수동'; toast(autoStop ? `${c.d.toFixed(1)}초 뒤 자동으로 멈춰요` : '정지 버튼을 눌러 멈춰요'); };
+  autoBtn.onclick = () => { autoStop = !autoStop; autoBtn.textContent = autoStop ? `${c.d.toFixed(0)}초` : '제한없음'; toast(autoStop ? `${c.d.toFixed(1)}초 뒤 자동으로 멈춰요` : '원하는 만큼 찍어요'); };
   document.body.append(wrap);
   async function start() {
     if (stream) stream.getTracks().forEach(t => t.stop());
@@ -2551,10 +2877,10 @@ async function openCamera(idx) {
     const m = ['video/mp4;codecs=avc1,mp4a', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(x => window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x));
     try { recorder = new MediaRecorder(stream, m ? { mimeType: m, videoBitsPerSecond: 8000000 } : undefined); } catch (e) { toast('이 브라우저는 녹화를 지원하지 않아요'); return; }
     recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-    recorder.onstop = () => review(new Blob(chunks, { type: (recorder.mimeType || m || 'video/mp4').split(';')[0] }));
+    recorder.onstop = () => { setPrompt(); review(new Blob(chunks, { type: (recorder.mimeType || m || 'video/mp4').split(';')[0] })); };
     recorder.start(200); recording = true; recBtn.classList.add('on');
     const t0 = performance.now(); const lim = c.d + 0.4;
-    timer = setInterval(() => { const el = (performance.now() - t0) / 1000; bar.style.width = Math.min(100, el / lim * 100) + '%'; if (autoStop && el >= lim) stop(); }, 50);
+    timer = setInterval(() => { const el = (performance.now() - t0) / 1000; recT = el; countEl.textContent = ''; promRole.textContent = `● ${Math.floor(el / 60)}:${String(Math.floor(el % 60)).padStart(2, '0')}  ·  컷 ${idx + 1}/${P.cuts.length}`; bar.style.width = Math.min(100, el / lim * 100) + '%'; if (autoStop && el >= lim) stop(); }, 100);
   }
   function stop() { clearInterval(timer); if (recorder && recording) { recording = false; recBtn.classList.remove('on'); recorder.stop(); } }
   recBtn.onclick = () => { if (recording) stop(); else if (stream) begin(); };
@@ -2564,8 +2890,8 @@ async function openCamera(idx) {
     const pv = h('video', { src: url, playsInline: true, autoplay: true, loop: true, style: { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', zIndex: 5, background: '#000' } }); pv.setAttribute('playsinline', '');
     const panel = h('div', { class: 'reviewpanel' },
       h('div', { class: 'row' }, h('button', { class: 'btn ghost', onclick: () => { pv.remove(); panel.remove(); URL.revokeObjectURL(url); } }, '↺ 다시'),
-        h('button', { class: 'btn', style: { background: '#fff', color: '#111' }, onclick: async () => { await setClip(idx, blob, 'video'); close(); render(); toast(`컷 ${idx + 1} 저장 ✅`); } }, '사용하기')),
-      idx < P.cuts.length - 1 ? h('button', { class: 'btn pink', onclick: async () => { await setClip(idx, blob, 'video'); pv.remove(); panel.remove(); idx++; App.cutIdx = idx; setPrompt(); if (faceShot(P.cuts[idx].shot) !== (facing === 'user')) { facing = faceShot(P.cuts[idx].shot) ? 'user' : 'environment'; start(); } toast(`다음 컷 ${idx + 1}!`); } }, '사용하고 다음 컷 →') : null);
+        h('button', { class: 'btn', style: { background: '#fff', color: '#111' }, onclick: async () => { await setClip(idx, blob, 'video', recT); close(); render(); toast(`컷 ${idx + 1} 저장 ✅`); } }, '사용하기')),
+      idx < P.cuts.length - 1 ? h('button', { class: 'btn pink', onclick: async () => { await setClip(idx, blob, 'video', recT); pv.remove(); panel.remove(); idx++; App.cutIdx = idx; setPrompt(); if (faceShot(P.cuts[idx].shot) !== (facing === 'user')) { facing = faceShot(P.cuts[idx].shot) ? 'user' : 'environment'; start(); } toast(`다음 컷 ${idx + 1}!`); } }, '사용하고 다음 컷 →') : null);
     wrap.append(pv, panel);
   }
   start();
@@ -2575,7 +2901,7 @@ async function openCamera(idx) {
 function renderExport() {
   const P = App.P, r = root();
   buildPostKeep();
-  app(r, topbar('완성', '저장하고 업로드 준비', backBtn(() => go('studio'))));
+  app(r, topbar('완성', '', backBtn(() => go('voice'))));
   const page = h('div', { class: 'page' });
   const canvas = h('canvas', { width: W, height: H });
   const prog = h('i'), status = h('p', { class: 'kbd', style: { textAlign: 'center', margin: '8px 0' } }), result = h('div');
@@ -2586,7 +2912,7 @@ function renderExport() {
     h('div', { class: 'stage sm' }, canvas),
     h('div', { class: 'progress', style: { margin: '12px 0 0' } }, prog), status,
     makeBtn, result,
-    h('p', { class: 'kbd', style: { lineHeight: 1.5, marginTop: '8px' } }, `${total.toFixed(1)}초 동안 재생하며 녹화돼요. 화면을 끄지 마세요.` + (empty ? ` 안 찍은 컷 ${empty}개는 노트 배경 + 자막으로 나가요.` : ''))));
+    h('p', { class: 'kbd center', style: { marginTop: '8px' } }, `${total.toFixed(0)}초 · 만드는 동안 화면을 켜두세요`)));
   const pl = new Player(P, canvas); App.player = pl;
   pl.loadAll().then(async () => { await pl.buildCover(); if (P.cover.inVideo) pl.drawSeg({ cover: true }, 0); else pl.showStill(0); });
   async function doExport() {
@@ -2602,7 +2928,7 @@ function renderExport() {
       const v = h('video', { src: URL.createObjectURL(blob), controls: true, playsInline: true, class: 'resultvid' });
       v.addEventListener('loadedmetadata', () => { if (isFinite(v.duration) && v.duration > total + 1.2) app(result, h('p', { class: 'note' }, `이 기기에서 파일 끝에 빈 화면이 ${(v.duration - total).toFixed(1)}초 붙었어요. 인스타 편집 화면에서 끝을 살짝 잘라주세요.`)); });
       const saveBtn = h('button', { class: 'btn', onclick: () => saveFile(blob, name) }, '📥 영상 저장');
-      app(result, v, saveBtn, ext === 'webm' ? h('p', { class: 'kbd' }, '이 브라우저는 WEBM으로 만들어져요. iPhone Safari·Claude 앱에서 만들면 MP4예요.') : null);
+      app(result, v, saveBtn, ext === 'webm' ? h('p', { class: 'kbd' }, 'iPhone에서 만들면 MP4로 저장돼요') : null);
       makeBtn.style.display = 'none';
       P.stage = 'done'; saveP(true);
     } catch (e) { status.textContent = '⚠️ ' + (e.message || '내보내기 실패'); }
@@ -2620,26 +2946,22 @@ function renderExport() {
     cnt.textContent = `${P.tags.length}/5`; cnt.className = 'pill ' + (P.tags.length <= 5 ? 'ok' : 'no');
   };
   drawTags();
-  app(page, h('details', { class: 'sec more', open: true }, h('summary', null, '📝 캡션 + 해시태그 ', cnt),
-    h('p', { class: 'hint', style: { marginTop: '8px' } }, '표기 문구가 첫 줄에, 검색용 키워드 문장이 끝에 들어가 있어요. 해시태그는 인스타 규정상 5개까지 (🔥 = 요즘 트렌드).'),
+  app(page, h('details', { class: 'sec more', open: true }, h('summary', null, '📝 캡션 · 태그 ', cnt),
     capTa, h('div', { style: { height: '8px' } }), tagBox,
     h('div', { class: 'row', style: { marginTop: '10px' } },
       h('button', { class: 'btn sm ghost', onclick: () => { buildPostKeep(true); capTa.value = P.caption; } }, '↻ 다시 쓰기'),
       h('button', { class: 'btn sm', onclick: () => copyText(P.caption + '\n\n' + P.tags.join(' ')) }, '📋 전체 복사'))));
   if (P.dm.on) {
     const kit = G.commentKit(P);
-    app(page, h('details', { class: 'sec more' }, h('summary', null, `💬 댓글 ‘${kit.kw}’ → DM 세트`),
-      h('p', { class: 'hint', style: { marginTop: '8px' } }, '올린 직후 고정 댓글을 달고, ‘' + kit.kw + '’ 댓글이 오면 아래 답장을 DM으로 보내세요. (자동으로 보내려면 ManyChat 같은 인스타 자동 DM 도구를 연결하면 돼요.)'),
+    app(page, h('details', { class: 'sec more' }, h('summary', null, '💬 DM 세트'),
       field('고정 댓글', h('div', { class: 'copyline' }, h('span', { text: kit.pinned }), h('button', { class: 'btn sm ghost', onclick: () => copyText(kit.pinned) }, '복사'))),
-      field('DM 답장 템플릿', h('pre', { class: 'pre', text: kit.dm })),
+      field('DM 답장', h('pre', { class: 'pre', text: kit.dm })),
       h('button', { class: 'btn sm', onclick: () => copyText(kit.dm) }, 'DM 답장 복사')));
   }
-  app(page, h('details', { class: 'sec more' }, h('summary', null, `🎙 AI 음성 대본 (약 ${G.voSeconds(fullScript('vo'))}초)`),
-    h('p', { class: 'hint', style: { marginTop: '8px' } }, '캡컷 “텍스트 → 음성” 같은 TTS에 붙여넣으세요.'), h('pre', { class: 'pre', text: fullScript('vo') }),
-    h('button', { class: 'btn sm', onclick: () => copyText(fullScript('vo')) }, '음성 대본 복사')));
-  app(page, h('details', { class: 'sec more' }, h('summary', null, '🖼 섬네일 이미지'),
-    h('p', { class: 'hint', style: { marginTop: '8px' } }, '업로드 → 커버 수정 → 카메라 롤에서 추가'),
-    h('button', { class: 'btn ghost', onclick: async () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; await pl.loadImages(); await renderCover(c, P, pl.imgs); c.toBlob(b => saveFile(b, `${(App.settings.handle || 'cover').replace('@', '')}_cover.png`), 'image/png'); } }, '섬네일 PNG 저장')));
+  app(page, h('details', { class: 'sec more' }, h('summary', null, '🎙 음성 대본'), h('pre', { class: 'pre', text: fullScript('vo') }),
+    h('button', { class: 'btn sm', onclick: () => copyText(fullScript('vo')) }, '복사')));
+  app(page, h('details', { class: 'sec more' }, h('summary', null, '🖼 섬네일'),
+    h('button', { class: 'btn ghost', onclick: async () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; await pl.loadImages(); await renderCover(c, P, pl.imgs); c.toBlob(b => saveFile(b, `${(App.settings.handle || 'cover').replace('@', '')}_cover.png`), 'image/png'); } }, '섬네일 저장')));
   const D = P.form.disc, items = [];
   if (D.mode === 'ad' || D.mode === 'gift') { items.push('고급 설정 → “유료 파트너십 레이블” 켜고 브랜드 연결'); items.push(`캡션 첫 줄 “${D.mode === 'ad' ? '[광고]' : '[제품제공]'}” 확인`); }
   if (D.brandTag) items.push(`사람 태그에 ${D.brandTag.startsWith('@') ? D.brandTag : '@' + D.brandTag}`);
@@ -2663,5 +2985,288 @@ function buildPostKeep(fresh) { const P = App.P; const tags = P.tags, cap = P.ca
   G.loadTrends();
   if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(() => { });
 })();
+
+/* ===== 찍은 영상 자동 편집 ===== */
+function pickFiles(accept) {
+  return new Promise(res => {
+    const i = h('input', { type: 'file', accept, multiple: true, style: { display: 'none' } });
+    i.onchange = () => { res(i.files ? [...i.files] : []); i.remove(); };
+    document.body.append(i); i.click();
+  });
+}
+function keyInUse(key, except) { return App.P.cuts.some(c => c !== except && c.clip && c.clip.key === key); }
+
+// 화면 점수: 선명도 · 밝기 · 흔들림
+async function scanVideo(url, onProg) {
+  const v = h('video', { playsInline: true, muted: true, preload: 'auto' });
+  v.setAttribute('playsinline', ''); v.muted = true; v.src = url; hiddenMediaBox().append(v);
+  await new Promise(r => { let d = false; const f = () => { if (!d) { d = true; r(); } }; v.addEventListener('loadeddata', f, { once: true }); v.addEventListener('error', f, { once: true }); setTimeout(f, 8000); });
+  const dur = isFinite(v.duration) ? v.duration : 0;
+  const c = document.createElement('canvas'); c.width = 32; c.height = 56; const x = c.getContext('2d', { willReadFrequently: true });
+  const step = Math.max(0.25, dur / 160), out = []; let prev = null;
+  for (let t = 0.05; t < dur - 0.05; t += step) {
+    await new Promise(r => { let d = false; const f = () => { if (!d) { d = true; r(); } }; v.addEventListener('seeked', f, { once: true }); setTimeout(f, 1200); v.currentTime = t; });
+    let px; try { x.drawImage(v, 0, 0, 32, 56); px = x.getImageData(0, 0, 32, 56).data; } catch (e) { break; }
+    let lum = 0, sharp = 0, diff = 0; const g = new Float32Array(32 * 56);
+    for (let i = 0; i < g.length; i++) { g[i] = px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11; lum += g[i]; if (prev) diff += Math.abs(g[i] - prev[i]); }
+    for (let y = 0; y < 56; y++) for (let k = 1; k < 32; k++) sharp += Math.abs(g[y * 32 + k] - g[y * 32 + k - 1]);
+    lum /= g.length; sharp /= g.length; diff = prev ? diff / g.length : 0; prev = g;
+    let s = Math.min(1, sharp / 14);
+    if (lum < 30) s *= 0.3; if (lum > 245) s *= 0.5; if (diff > 45) s *= 0.4;
+    out.push({ t, s });
+    if (onProg) onProg(dur ? t / dur : 1);
+  }
+  v.remove();
+  return { dur, samples: out };
+}
+// 말소리 구간 (조용한 부분 잘라내기)
+function speechParts(buf, dur) {
+  if (!buf) return [[0, dur]];
+  const ch = buf.getChannelData(0), sr = buf.sampleRate, win = Math.round(sr * 0.05), rms = [];
+  for (let i = 0; i + win <= ch.length; i += win) { let a = 0; for (let k = i; k < i + win; k += 4) a += ch[k] * ch[k]; rms.push(Math.sqrt(a / (win / 4))); }
+  if (!rms.length) return [[0, dur]];
+  const s = [...rms].sort((a, b) => a - b), lo = s[Math.floor(s.length * 0.2)], hi = s[Math.floor(s.length * 0.95)];
+  if (hi < 0.01) return [[0, dur]];
+  const th = lo + (hi - lo) * 0.12, parts = []; let st = -1;
+  rms.forEach((r, i) => { const t = i * 0.05; if (r > th && st < 0) st = t; if (r <= th && st >= 0) { parts.push([st, t]); st = -1; } });
+  if (st >= 0) parts.push([st, rms.length * 0.05]);
+  const m = [];
+  parts.forEach(p => { const l = m[m.length - 1]; if (l && p[0] - l[1] < 0.4) l[1] = p[1]; else m.push(p.slice()); });
+  return m.map(([a, b]) => [Math.max(0, a - 0.12), Math.min(dur, b + 0.15)]).filter(([a, b]) => b - a > 0.35);
+}
+
+async function autoEdit(files, keepVoice, onProg) {
+  const P = App.P;
+  files = files.slice().sort((a, b) => (a.lastModified || 0) - (b.lastModified || 0));
+  const vids = [];
+  for (let i = 0; i < files.length; i++) {
+    const f = files[i], key = await putBlob(f), url = await blobURL(key);
+    const scan = await scanVideo(url, p => onProg((i + p * 0.8) / files.length * 0.9));
+    let parts = [[Math.min(0.3, scan.dur * 0.1), Math.max(0.5, scan.dur - 0.25)]];
+    if (keepVoice) { const buf = await AudioEng.decode(key); parts = speechParts(buf, scan.dur); if (!parts.length) parts = [[0, scan.dur]]; }
+    vids.push({ key, dur: scan.dur, samples: scan.samples, parts });
+    onProg((i + 1) / files.length * 0.9);
+  }
+  // 기존 영상 정리
+  const old = new Set(P.cuts.filter(c => c.clip && c.clip.kind === 'video').map(c => c.clip.key));
+  const script = P.cuts.map(c => Object.assign({}, c, { clip: null, thumb: null, trimIn: 0 }));
+  let cuts = [];
+  if (keepVoice) {
+    // 말한 순서 그대로, 쉬는 부분만 잘라서 빠르게. 대본 컷 경계도 함께 잘라 자막이 순서대로 바뀌게
+    const pieces = []; vids.forEach(v => v.parts.forEach(([a, b]) => pieces.push({ key: v.key, a, b })));
+    const L = pieces.reduce((s, p) => s + p.b - p.a, 0);
+    // 말이 짧으면 자막 컷 수를 줄여서 읽을 시간 확보 (컷당 1.3초 이상)
+    const k = Math.max(2, Math.min(script.length, Math.floor(L / 1.3)));
+    if (k < script.length) { const keep = new Set([0, script.length - 1]); for (let i = 1; keep.size < k; i++) keep.add(Math.round(i * (script.length - 1) / (k - 1))); const sel = script.filter((_, i) => keep.has(i)); script.length = 0; script.push(...sel); }
+    const S = script.reduce((s, c) => s + c.d, 0) || 1;
+    const bounds = []; let acc = 0; script.forEach((c, j) => { bounds.push({ g: acc / S * L, j }); acc += c.d; });
+    let g = 0, bi = 0;
+    pieces.forEach(p => {
+      let t = p.a;
+      while (t < p.b - 0.05) {
+        while (bi + 1 < bounds.length && bounds[bi + 1].g <= g + 0.05) bi++;
+        const nextB = bi + 1 < bounds.length ? bounds[bi + 1].g : Infinity;
+        let len = Math.min(p.b - t, nextB - g, 3.5);
+        if (p.b - t - len < 0.5) len = p.b - t;
+        const j = bounds[bi].j, base = script[j], prev = cuts[cuts.length - 1];
+        const first = !prev || prev._j !== j;
+        if (len < 0.45 && prev && prev.clip.key === p.key && Math.abs(prev.trimIn + prev.d - t) < 0.02) prev.d = Math.round((prev.d + len) * 100) / 100;
+        else cuts.push(Object.assign({}, base, { _j: j, id: first ? base.id : uid(), d: Math.round(len * 100) / 100, clip: { key: p.key, kind: 'video' }, trimIn: Math.round(t * 100) / 100, vol: 1, trans: 'none', cont: !first, thumb: null }));
+        t += len; g += len;
+      }
+    });
+    cuts.forEach(c => delete c._j);
+    P.voice.mode = 'none'; P.audio.orig = 1; P.audio.bgmVol = Math.min(P.audio.bgmVol, 0.15);
+  } else {
+    // 하이라이트: 대본 순서대로 영상을 나눠, 구간마다 가장 선명한 장면
+    const tl = []; vids.forEach(v => v.parts.forEach(([a, b]) => { if (b - a > 0.3) tl.push({ v, a, b }); }));
+    if (!tl.length) throw new Error('영상을 읽지 못했어요. 다른 영상으로 해볼까요?');
+    const U = tl.reduce((s, x) => s + x.b - x.a, 0), S = script.reduce((s, c) => s + c.d, 0) || 1;
+    if (U < S) script.forEach(c => c.d = Math.max(0.8, Math.round(c.d * U / S * 10) / 10));
+    const S2 = script.reduce((s, c) => s + c.d, 0);
+    const at = g => { let r = g; for (const x of tl) { const l = x.b - x.a; if (r <= l) return { x, t: x.a + r }; r -= l; } const x = tl[tl.length - 1]; return { x, t: x.b }; };
+    let cum = 0;
+    script.forEach(c => {
+      const g0 = cum / S2 * U, g1 = (cum + c.d) / S2 * U; cum += c.d;
+      const p0 = at(g0), x = p0.x, lim = Math.max(x.a, x.b - c.d);
+      let best = Math.min(p0.t, lim), bs = -1;
+      const end = Math.min(lim, p0.x === at(g1).x ? at(g1).t : x.b);
+      for (let t = Math.min(p0.t, lim); t <= end + 0.001; t += 0.25) {
+        const ss = x.v.samples.filter(s => s.t >= t && s.t <= t + c.d); const sc = ss.length ? ss.reduce((a, s) => a + s.s, 0) / ss.length : 0;
+        if (sc > bs) { bs = sc; best = t; }
+      }
+      cuts.push(Object.assign(c, { clip: { key: x.v.key, kind: 'video' }, trimIn: Math.round(best * 100) / 100, d: Math.min(c.d, x.b - x.a), vol: 0 }));
+    });
+  }
+  P.cuts = cuts.length ? cuts : script;
+  old.forEach(k => { if (!keyInUse(k)) DB.del('blobs', k).catch(() => { }); });
+  P.stage = 'studio'; P.mode = 'auto'; P.keepVoice = keepVoice; App.cutIdx = 0;
+  onProg(1); saveP(true);
+}
+
+function renderAuto() {
+  const P = App.P, r = root();
+  App.autoFiles = App.autoFiles || [];
+  if (P.keepVoice == null) P.keepVoice = false;
+  app(r, topbar('자동 편집', '', backBtn(() => go(P.cuts.some(c => c.clip) ? 'studio' : 'plan'))));
+  const page = h('div', { class: 'page' });
+  const list = h('div', { class: 'filelist' });
+  const draw = () => { list.innerHTML = ''; App.autoFiles.forEach((f, i) => app(list, h('div', { class: 'fileitem' }, h('span', null, '🎞'), h('b', { text: f.name }), h('button', { class: 'iconbtn', onclick: () => { App.autoFiles.splice(i, 1); draw(); } }, '✕')))); };
+  draw();
+  const prog = h('i'), status = h('p', { class: 'kbd center' });
+  const startBtn = h('button', { class: 'btn pink', onclick: async () => {
+    if (!App.autoFiles.length) return toast('영상을 먼저 골라주세요');
+    startBtn.disabled = true; status.textContent = '편집 중…';
+    try { await autoEdit(App.autoFiles, P.keepVoice, p => { prog.style.width = (p * 100).toFixed(0) + '%'; status.textContent = `편집 중… ${Math.round(p * 100)}%`; }); App.autoFiles = []; toast('완성! 컷을 눌러 바꿀 수 있어요', 2400); go('studio'); }
+    catch (e) { status.textContent = '⚠️ ' + (e.message || '편집 실패'); startBtn.disabled = false; }
+  } }, '🪄 자동 편집 시작');
+  app(page,
+    h('div', { class: 'sec' },
+      h('button', { class: 'btn', onclick: async () => { const fs = await pickFiles('video/*'); App.autoFiles.push(...fs); draw(); } }, '＋ 영상 고르기'),
+      h('p', { class: 'kbd center', style: { marginTop: '8px' } }, '여러 개 OK · 찍은 순서대로 이어 붙여요'),
+      list),
+    h('div', { class: 'sec' },
+      h('h2', null, '영상에 내 목소리가 있나요?'),
+      h('div', { class: 'modegrid' },
+        modeCard('🗣', '네, 말하면서 찍었어요', '쉬는 부분만 잘라요', P.keepVoice, () => { P.keepVoice = true; saveP(); keepScroll(); }),
+        modeCard('🎵', '아니요', '좋은 장면만 골라요', !P.keepVoice, () => { P.keepVoice = false; saveP(); keepScroll(); }))),
+    h('div', { class: 'progress', style: { margin: '4px 0' } }, prog), status);
+  app(r, page, h('div', { class: 'bottombar' }, startBtn));
+}
+function modeCard(icon, title, sub, on, onclick) {
+  return h('button', { class: 'modecard' + (on ? ' on' : ''), onclick }, h('div', { class: 'e' }, icon), h('b', null, title), h('span', null, sub));
+}
+
+/* ===== 마지막 단계: AI 음성 (목소리 고르기 + 감탄사는 다른 목소리) ===== */
+const VOICES = [
+  { id: 'bright', name: '💁‍♀️ 밝은 언니', desc: '요즘 릴스 인기', vid: 'cgSgspJ2msm6clMCkdW9', set: { stability: 0.35, style: 0.45, speed: 1.08 } },
+  { id: 'cute', name: '🎀 상큼 발랄', desc: '하이톤', vid: 'FGY2WhTYpPnrIDTdsKH5', set: { stability: 0.3, style: 0.5, speed: 1.1 } },
+  { id: 'calm', name: '📺 차분 정보톤', desc: '깔끔 설명', vid: 'EXAVITQu4vr4xnSDxMaL', set: { stability: 0.55, style: 0.15, speed: 1.0 } },
+  { id: 'asmr', name: '🤫 속삭임', desc: 'ASMR 느낌', vid: 'pFZP5JQG7iQjIQuC4Bku', set: { stability: 0.6, style: 0.2, speed: 0.95 } },
+  { id: 'male', name: '🎤 훈남 저음', desc: '남자 목소리', vid: 'TX3LPaxmHKxFdv7VOQHJ', set: { stability: 0.45, style: 0.3, speed: 1.03 } }
+];
+const EMPH_VOICES = [
+  { id: 'hype', name: '🔥 하이텐션', desc: '남자 · 과장', vid: 'IKne3meq5aSn9XLyUdCD', set: { stability: 0.2, style: 0.85, speed: 1.12 } },
+  { id: 'wow', name: '😮 깜놀 언니', desc: '여자 · 감탄', vid: 'FGY2WhTYpPnrIDTdsKH5', set: { stability: 0.15, style: 0.9, speed: 1.1 } },
+  { id: 'deep', name: '🗣 웅장 저음', desc: '예능 자막 느낌', vid: 'JBFqnCBsd6RMkjVDRZzb', set: { stability: 0.4, style: 0.6, speed: 0.95 } }
+];
+const EMPH_RE = /(대박\S*|와우\S*|우와\S*|wow\S*|헐\S*|미쳤\S*|미친\S*|진심\S*|개놀람\S*|완전\S*|강추\S*|짱\S*|무조건\S*|레전드\S*|역대급\S*|찐템\S*|꼭\S*|[^\s]*!{2,}|[^\s]*~{2,}|[^\s]*\?!)/i;
+function vfx(P) { if (!P.vfx) P.vfx = { main: 'bright', emph: 'hype', emphOn: true, customMain: '', customMainName: '' }; return P.vfx; }
+function voSig(c) { const P = App.P, F = P ? vfx(P) : {}; return (c.vo || '') + '|' + (F.emphOn ? (c.emph || []).join(',') : '') + '|' + (F.main || '') + (F.customMain || '') + '|' + (F.emphOn ? F.emph : '') + '|' + elCfg().model; }
+const toks = vo => (vo || '').split(/\s+/).filter(Boolean);
+function autoEmph(c) { c.emph = toks(c.vo).filter(t => EMPH_RE.test(t)); }
+function segmentsOf(c, on) {
+  const set = new Set(on ? (c.emph || []) : []), out = [];
+  toks(c.vo).forEach(t => { const e = set.has(t); const l = out[out.length - 1]; if (l && l.e === e) l.t += ' ' + t; else out.push({ t, e }); });
+  return out;
+}
+async function elSay(text, v, prev, next) {
+  const c = elCfg(), model = c.model;
+  const body = { text: model === 'eleven_v3' && v.emph ? '[excited] ' + text : text, model_id: model, voice_settings: Object.assign({ similarity_boost: 0.8, use_speaker_boost: true }, v.set, { speed: Math.min(1.2, (v.set.speed || 1) * (c.speed || 1)) }) };
+  if (model !== 'eleven_v3') { if (prev) body.previous_text = prev; if (next) body.next_text = next; }
+  const r = await elFetch(`/v1/text-to-speech/${encodeURIComponent(v.vid)}?output_format=mp3_44100_128`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'audio/mpeg' }, body: JSON.stringify(body) });
+  return await r.blob();
+}
+function trimSilence(buf) {
+  const d = buf.getChannelData(0), th = 0.012; let a = 0, b = d.length - 1;
+  while (a < b && Math.abs(d[a]) < th) a++; while (b > a && Math.abs(d[b]) < th) b--;
+  a = Math.max(0, a - 800); b = Math.min(d.length, b + 1600);
+  return { buf, a, b };
+}
+function concatToWav(parts, gap = 0.04) {
+  const sr = parts[0].buf.sampleRate, g = Math.round(sr * gap);
+  const len = parts.reduce((s, p) => s + (p.b - p.a) + g, 0);
+  const out = new Float32Array(len); let o = 0;
+  parts.forEach(p => { const d = p.buf.getChannelData(0); out.set(d.subarray(p.a, p.b), o); o += (p.b - p.a) + g; });
+  const ab = new ArrayBuffer(44 + len * 2), dv = new DataView(ab);
+  const ws = (i, s) => [...s].forEach((ch, k) => dv.setUint8(i + k, ch.charCodeAt(0)));
+  ws(0, 'RIFF'); dv.setUint32(4, 36 + len * 2, true); ws(8, 'WAVE'); ws(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); ws(36, 'data'); dv.setUint32(40, len * 2, true);
+  for (let i = 0; i < len; i++) dv.setInt16(44 + i * 2, Math.max(-1, Math.min(1, out[i])) * 0x7fff, true);
+  return new Blob([ab], { type: 'audio/wav' });
+}
+function mainVoice(P) { const F = vfx(P); if (F.customMain) return { vid: F.customMain, set: { stability: 0.4, style: 0.35, speed: 1.05 } }; return VOICES.find(v => v.id === F.main) || VOICES[0]; }
+async function generateVoices(P, onProg) {
+  const F = vfx(P), mv = mainVoice(P), ev = Object.assign({ emph: true }, EMPH_VOICES.find(v => v.id === F.emph) || EMPH_VOICES[0]);
+  const cuts = P.cuts.filter(x => (x.vo || '').trim());
+  const ctx = AudioEng.ensure(); let n = 0;
+  for (let i = 0; i < cuts.length; i++) {
+    const cut = cuts[i], sig = voSig(cut);
+    if (cut.voKey && cut.voFor === sig) { n++; continue; }
+    onProg && onProg(n, cuts.length, cut);
+    const segs = segmentsOf(cut, F.emphOn), parts = [];
+    for (let k = 0; k < segs.length; k++) {
+      const sg = segs[k];
+      const blob = await elSay(sg.t, sg.e ? ev : mv, k ? segs[k - 1].t : (cuts[i - 1] && cuts[i - 1].vo), segs[k + 1] ? segs[k + 1].t : (cuts[i + 1] && cuts[i + 1].vo));
+      const buf = await new Promise((res, rej) => blob.arrayBuffer().then(ab => { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); }));
+      parts.push(trimSilence(buf));
+    }
+    const wav = parts.length === 1 && !segs[0].e ? null : concatToWav(parts);
+    const outBlob = wav || concatToWav(parts);
+    if (cut.voKey) DB.del('blobs', cut.voKey).catch(() => { });
+    cut.voKey = await putBlob(outBlob); cut.voFor = sig;
+    AudioEng.bufCache.delete(cut.voKey);
+    const b = await AudioEng.decode(cut.voKey); cut.voDur = b ? Math.round(b.duration * 100) / 100 : 0;
+    n++; onProg && onProg(n, cuts.length, cut); saveP();
+  }
+  voiceCfg(P).mode = 'ai';
+  fitCutsToVoice(P);
+  saveP(true);
+}
+async function previewVoice(v, text) {
+  try { const blob = await elSay(text, v); const a = new Audio(URL.createObjectURL(blob)); a.play(); }
+  catch (e) { toast(e.message, 3000); }
+}
+
+function renderVoice() {
+  const P = App.P, r = root(), F = vfx(P), E = elCfg(), V = voiceCfg(P);
+  if (!P.cuts.some(c => c.emph)) P.cuts.forEach(autoEmph);
+  app(r, topbar('AI 음성', '마지막 단계', backBtn(() => go('studio'))));
+  const page = h('div', { class: 'page' });
+  const blocked = inClaude();
+  const hasKey = !!E.key;
+  const sample = (P.cuts.find(c => c.vo) || {}).vo || '안녕하세요';
+  const vcard = (v, on, pick) => h('button', { class: 'vcard' + (on ? ' on' : ''), onclick: pick }, h('b', null, v.name), h('span', null, v.desc),
+    hasKey && !blocked ? h('i', { class: 'play', onclick: e => { e.stopPropagation(); previewVoice(v, v.emph ? '대박!!' : sample.slice(0, 40)); } }, '▶') : null);
+  if (blocked) app(page, h('div', { class: 'note' }, 'Claude 앱 안에서는 AI 음성을 만들 수 없어요. 홈 화면에 설치한 앱에서 해주세요.'));
+  app(page, h('div', { class: 'sec' }, h('h2', null, '목소리'),
+    h('div', { class: 'vgrid' }, VOICES.map(v => vcard(v, !F.customMain && F.main === v.id, () => { F.main = v.id; F.customMain = ''; saveP(); keepScroll(); }))),
+    F.customMain ? h('div', { class: 'kbd', style: { marginTop: '8px' } }, '내 목소리: ' + F.customMainName) : null));
+  app(page, h('div', { class: 'sec' },
+    h('div', { class: 'toggle-row' }, h('div', null, h('b', null, '🔥 감탄사는 다른 목소리로'), h('div', { class: 'kbd' }, '대박!! 미쳤다 같은 말')),
+      h('input', { type: 'checkbox', class: 'sw', checked: F.emphOn, onchange: e => { F.emphOn = e.target.checked; saveP(); keepScroll(); } })),
+    F.emphOn ? h('div', { class: 'vgrid', style: { marginTop: '10px' } }, EMPH_VOICES.map(v => vcard(Object.assign({ emph: true }, v), F.emph === v.id, () => { F.emph = v.id; saveP(); keepScroll(); }))) : null));
+  // 컷별 대본: 단어 눌러서 강조 켜고 끄기
+  const list = h('div', { class: 'sec' }, h('div', { class: 'row', style: { alignItems: 'center', marginBottom: '8px' } }, h('h2', { style: { flex: 1, margin: 0 } }, '대본'),
+    F.emphOn ? h('button', { class: 'btn sm ghost', style: { flex: 'none' }, onclick: () => { P.cuts.forEach(autoEmph); saveP(); keepScroll(); } }, '✨ 자동') : null),
+    F.emphOn ? h('p', { class: 'kbd', style: { margin: '0 0 8px' } }, '단어를 누르면 강조 목소리로 바뀌어요') : null);
+  P.cuts.forEach((c, i) => {
+    if (!(c.vo || '').trim()) return;
+    const set = new Set(c.emph || []);
+    const done = c.voKey && c.voFor === voSig(c);
+    app(list, h('div', { class: 'vorow' }, h('span', { class: 'no' }, i + 1),
+      h('div', { class: 'words' }, toks(c.vo).map(t => h('button', { class: 'w' + (F.emphOn && set.has(t) ? ' e' : ''), onclick: () => { if (!F.emphOn) return; c.emph = set.has(t) ? [...set].filter(x => x !== t) : [...set, t]; saveP(); keepScroll(); } }, t))),
+      done ? h('button', { class: 'iconbtn ok', onclick: async () => { const b = await AudioEng.decode(c.voKey); if (b) AudioEng.play(b, AudioEng.ensure().currentTime + 0.05, 0, null, 1); } }, '▶') : null));
+  });
+  app(page, list);
+  // 키 · 설정
+  app(page, h('details', { class: 'sec more', open: !hasKey && !blocked }, h('summary', null, hasKey ? 'ElevenLabs 설정' : '🔑 ElevenLabs 키 넣기 (처음 한 번)'),
+    h('div', { style: { marginTop: '10px' } },
+      field('API 키 (이 폰에만 저장)', inp(E.key, v => { E.key = v.trim(); saveSettings(); }, { type: 'password', placeholder: 'sk_…', autocomplete: 'off', onchange: () => keepScroll() })),
+      h('p', { class: 'kbd', style: { lineHeight: 1.6 } }, 'elevenlabs.io 가입 → Developers → API Keys. 무료는 상업 이용 불가라 광고 영상엔 유료 플랜을 쓰세요.'),
+      field('모델', h('div', { class: 'chips mini' }, EL_MODELS.map(([id, n]) => h('button', { class: 'chip' + (E.model === id ? ' on' : ''), onclick: () => { E.model = id; saveSettings(); keepScroll(); } }, n)))),
+      field(`속도 ${E.speed.toFixed(2)}배`, h('input', { type: 'range', min: 0.8, max: 1.2, step: 0.05, value: E.speed, oninput: e => { E.speed = +e.target.value; saveSettings(); } })),
+      hasKey ? h('button', { class: 'btn sm ghost', onclick: async () => { try { const l = await elVoices(); const cl = sheet('내 계정 목소리', h('div', null, l.map(v => h('button', { class: 'hookopt', onclick: () => { F.customMain = v.id; F.customMainName = v.name; saveP(); cl(); keepScroll(); } }, h('span', { class: 't' }, v.name), h('span', { class: 'k' }, v.tag))))); } catch (e) { toast(e.message, 3000); } } }, '내 계정 목소리 불러오기') : null,
+      h('button', { class: 'btn sm ghost', style: { marginTop: '8px' }, onclick: () => voiceSheet(() => keepScroll()) }, '음성 파일 직접 넣기'))));
+  const prog = h('p', { class: 'kbd center' });
+  const st = voStatus(P);
+  const goBtn = h('button', { class: 'btn pink', disabled: blocked || !hasKey, onclick: async () => {
+    goBtn.disabled = true;
+    try { await generateVoices(P, (n, t) => { prog.textContent = `목소리 만드는 중 ${n}/${t}`; }); toast('AI 음성 완성 ✅'); go('export'); }
+    catch (e) { prog.textContent = '⚠️ ' + e.message; goBtn.disabled = false; }
+  } }, st.total && st.done === st.total ? '완성 →' : '🎙 음성 입히고 완성 →');
+  app(page, prog);
+  app(r, page, h('div', { class: 'bottombar' }, h('button', { class: 'btn ghost', style: { flex: '0 0 32%' }, onclick: () => go('export') }, '건너뛰기'), goBtn));
+}
 
 </script></body></html>
