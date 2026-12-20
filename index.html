@@ -2333,8 +2333,7 @@ function catDefaults(p) {
 async function photoFill(p) {
   const f = await pickFile('image/*'); if (!f) return;
   const img = await shrinkImage(f, 1280); p.imgKey = await putBlob(img); keepScroll();
-  if (!(await AI.ready())) { aiKeySheet(() => photoFill2(p, img)); return; }
-  photoFill2(p, img);
+  if (await AI.ready()) photoFill2(p, img);
 }
 async function photoFill2(p, img) {
   if (!(await AI.ready())) return;
@@ -2372,7 +2371,7 @@ function prodCard(p, i) {
         h('div', { class: 'plabel' }, App.P.type === 'vs' ? ['제품 A', '제품 B'][i] || `제품 ${i + 1}` : `제품 ${i + 1}`),
         inp(p.brand, v => p.brand = v, { placeholder: '브랜드' }),
         inp(p.name, v => p.name = v, { placeholder: '제품명' }))),
-    !p.aiFilled ? h('button', { class: 'btn sm aibtn', disabled: busy, onclick: () => photoFill(p) }, busy ? '찾는 중…' : '📷 사진 찍으면 정보 자동으로 채우기') : null,
+    !p.aiFilled && App.aiOK ? h('button', { class: 'btn sm aibtn', disabled: busy, onclick: () => photoFill(p) }, busy ? '찾는 중…' : '📷 사진 찍으면 정보 자동으로 채우기') : null,
     p.summary ? h('div', { class: 'summary' }, '📦 ', h('span', { text: p.summary })) : null,
     info,
     h('div', { class: 'mystory' },
@@ -2978,7 +2977,7 @@ function buildPostKeep(fresh) { const P = App.P; const tags = P.tags, cap = P.ca
 (async function init() {
   loadSettings();
   // claude.ai 안에서 열렸을 때 저장 권한 미리 받아두기
-  App.dlP = (window.claude && claude.use) ? Promise.resolve(claude.use('downloads')).catch(() => null) : Promise.resolve(null);
+  AI.ready().then(v => { App.aiOK = v; if (v && App.screen === 'form') keepScroll(); }); App.dlP = (window.claude && claude.use) ? Promise.resolve(claude.use('downloads')).catch(() => null) : Promise.resolve(null);
   try { await DB.open(); } catch (e) { toast('저장소를 열 수 없어요. 사파리 개인정보 보호 모드를 꺼주세요', 4000); }
   await loadProjects();
   render();
