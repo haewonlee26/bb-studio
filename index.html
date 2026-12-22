@@ -261,6 +261,7 @@ input[type=range]{width:100%;accent-color:var(--pink)}
 .vorow .w{padding:4px 7px;border-radius:8px;font-size:14px;background:transparent;line-height:1.3}
 .vorow .w.e{background:#ff5c93;color:#fff;font-weight:800}
 .vorow .iconbtn.ok{width:32px;height:32px;font-size:13px;color:var(--pink)}
+.livebox{font-size:13px;color:var(--pink);line-height:1.5;margin:-4px 0 8px;min-height:0}
 </style></head><body><div id="app"></div>
 <script>
 /* ===== 릴스 뷰티 스튜디오 — 대본·후킹·캡션 엔진 v2 ===== */
@@ -1117,6 +1118,141 @@ function makeVars(form) {
 function voSeconds(text) { return Math.round(String(text).replace(/[^가-힣a-zA-Z0-9]/g, '').length / 7 * 10) / 10; }
 
 window.Gen = { catDetail, CAT_DETAIL, sceneCut, SCENES, sceneOfRole, splitList, moodOptions, SOURCE_PRESETS, TARGET_PRESETS, moodOf, MOOD_ADJ, COLOR_MOOD, casual, INGR_SUGGEST, TEX_SUGGEST, EXP_SUGGEST, CON_SUGGEST, TYPES, CATEGORIES, GROUP_OF, SKIN_TYPES, CONCERNS, TONES, MOODS, SEASONS, DM_STYLES, get TRENDS() { return TRENDS; }, set TRENDS(t) { TRENDS = t; }, loadTrends, resolveSeason, generateHooks, buildCuts, subLines, recommendMusic, recommendFor, commentKit, buildCaption, buildHashtags, extraTagPool, isHotTag, makeVars, prodVars, priceInfo, pointOf, fill, won, pick, josa, voSeconds };
+
+/* ===== 생활감 있는 대본: 역할별로 자연스러운 말로 다시 쓰기 ===== */
+(function () {
+  const G = window.Gen;
+  const orig = G.buildCuts;
+  const hash = s => { let x = 7; for (const ch of String(s)) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return x; };
+  // 그 자리에서 쓰는 상황 (카테고리별)
+  const SIT = {
+    lip: ['커피 마셔도', '밥 먹고 나서도', '마스크 벗었는데도', '퇴근할 때까지'],
+    cheek: ['오후에 거울 봐도', '사진 찍으면', '퇴근할 때까지'],
+    eye: ['하품해도', '오후 되도', '안경 써도', '퇴근할 때까지'],
+    base: ['오후 3시에 거울 봤는데', '마스크 벗었는데도', '퇴근할 때까지', '점심 먹고 화장실 갔는데'],
+    skin: ['아침에 세수하고 거울 봤는데', '자고 일어났는데', '화장 얹어도', '히터 켠 사무실에서도'],
+    body: ['샤워하고 나서', '다음 날 아침까지', '옷 입어도'],
+    hair: ['아침에 드라이하고', '비 오는 날에도', '자고 일어나도'],
+    perfume: ['엘리베이터에서', '퇴근할 때까지', '옷에 살짝만 뿌려도'],
+    etc: ['매일 쓰는데', '바쁜 아침에도']
+  };
+  const FEEL = {
+    lip: '입술', cheek: '볼', eye: '눈', base: '피부', skin: '피부', body: '몸', hair: '머리', perfume: '향', etc: '느낌'
+  };
+  // 반말 ↔ 존댓말
+  function toChat(s) {
+    s = String(s || '').trim().replace(/[.。]+$/, '');
+    return s.replace(/없어짐$/, '없어졌어').replace(/생김$/, '생겼어').replace(/좋음$/, '좋아').replace(/됨$/, '됐어').replace(/함$/, '했어').replace(/짐$/, '졌어').replace(/남$/, '남아').replace(/임$/, '이야').replace(/음$/, '어')
+      .replace(/이에요$/, '이야').replace(/예요$/, '야').replace(/해요$/, '해').replace(/돼요$/, '돼').replace(/어요$/, '어').replace(/아요$/, '아').replace(/여요$/, '여').replace(/네요$/, '네').replace(/더라고요$/, '더라').replace(/요$/, '').replace(/습니다$/, '어').replace(/니다$/, '');
+  }
+  function toPolite(s) {
+    s = toChat(s);
+    if (/(어|아|여|해|돼|네|더라|지)$/.test(s)) return s + '요';
+    if (/이야$/.test(s)) return s.replace(/이야$/, '이에요');
+    if (/야$/.test(s)) return s.replace(/야$/, '예요');
+    if (/다$/.test(s)) return s;
+    return s + '요';
+  }
+  const bat = w => { const c = String(w).trim().slice(-1).charCodeAt(0); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 !== 0; };
+  const iya = w => w + (bat(w) ? '이야' : '야'), ira = w => w + (bat(w) ? '이라' : '라'), ig = w => w + (bat(w) ? '이' : '가');
+  const short = p => p.name || p.brand || '이거';
+  const full = p => [p.brand, p.name].filter(Boolean).join(' ') || '이거';
+  const list = s => String(s || '').split(/\s*[,，\n]\s*/).map(x => x.trim()).filter(Boolean);
+  const won = n => { n = parseInt(String(n || '').replace(/[^\d]/g, '')); return n ? n.toLocaleString('ko-KR') + '원' : ''; };
+
+  function naturalize(cuts, v, ps) {
+    const chat = (v.VT || 'chatty') !== 'clean';
+    const end = s => chat ? toChat(s) : toPolite(s);
+    let r = hash(ps.map(full).join('|') + (v.WHO || '')) || 1;
+    const pick = a => { r = (r * 1103515245 + 12345) >>> 0; return a[r % a.length]; };
+    const used = new Set();
+    const once = a => { const f = a.filter(x => !used.has(x)); const x = pick(f.length ? f : a); used.add(x); return x; };
+    let pi = 0, expIdx = {};
+    const P = () => ps[pi] || ps[0] || {};
+    const grp = p => G.GROUP_OF[p.cat] || 'etc';
+    const mood = v.MOOD || '';
+    cuts.forEach((c, ci) => {
+      const role = c.role || '';
+      let m;
+      if ((m = /^(\d+) 등장|^(\d+)위$|^STEP (\d+)$|^꺼내기 (\d+)|^사용 (\d+)|^선물 (\d+)$/.exec(role))) pi = (+(m[1] || m[2] || m[3] || m[4] || m[5] || m[6]) - 1) || 0;
+      if (/^A /.test(role)) pi = 0; if (/^B /.test(role)) pi = 1;
+      const p = P(), g = grp(p), sit = () => once(SIT[g] || SIT.etc);
+      const tex = list(p.tex)[0], ingr = list(p.ingr)[0], color = p.color || '', pts = list(p.pointsText);
+      let vo = null;
+      if (role === '후킹') {
+        const who = v.WHO, st = v.STORE || (v.SRCMODE === 'store' ? v.WHO : '');
+        if (v.SRCMODE === 'person' && who) vo = chat ? once([`아니 내 ${who} 있잖아, 걔가 이것만 계속 쓰길래 나도 따라 사봤거든.`, `내 ${who}가 이거 없으면 안 된다길래 반신반의하면서 사봤는데.`, `자기들 나 ${who}한테 진짜 좋은 거 하나 받았어.`])
+          : `${josa(who, '이')} 늘 쓰는 제품이라길래 저도 써봤어요.`;
+        else if (v.SRCMODE === 'store' && st) vo = chat ? once([`${st} 갔는데 다들 이것만 집어가는 거야. 그래서 나도 하나 집었지.`, `${st}에서 이거 진열대가 계속 비어있더라고.`]) : `${st}에서 다들 이것만 집어가길래 저도 사봤어요.`;
+        else if (v.SRCMODE === 'data' && who) vo = chat ? `${who}, 이거 왜 그런지 내가 써봤어.` : `${who}라길래 직접 써봤어요.`;
+        else vo = chat ? once({ lip: ['나 요즘 립 이거 하나만 들고 다녀.', '이 색 바르고 나갔다가 립 뭐 쓰냐는 소리 세 번 들었어.'], cheek: ['이거 바르고 출근했는데 오늘 얼굴 좋아 보인다는 말 들었잖아.'], eye: ['나 원래 눈화장 진짜 못하는데 이건 대충 해도 예뻐.'], base: ['나 피부 화장 제일 귀찮아하는 사람인데 이건 계속 손이 가.', '오후만 되면 화장 무너지는 사람 여기 봐봐.'], skin: ['나 요즘 아침에 피부 만지면 기분 좋아.', '피부 뒤집어져서 고생하다가 이거 쓰고 좀 살았어.'], body: ['요즘 샤워하고 이거 안 바르면 허전해.'], hair: ['머리 부스스한 사람 이거 봐봐.'], perfume: ['이거 뿌리고 나가면 무슨 향이냐고 꼭 물어봐.'], etc: ['나 요즘 이거 없으면 안 돼.'] }[g] || ['나 요즘 이거 없으면 안 돼.'])
+          : ({ lip: '요즘 제가 매일 바르는 립이에요.', cheek: '요즘 제가 매일 쓰는 블러셔예요.', eye: '눈화장 어려운 분들 보세요.', base: '오후에 화장 무너지는 분들 보세요.', skin: '요즘 제 피부 컨디션 책임지는 제품이에요.' }[g] || '요즘 제가 제일 자주 쓰는 제품이에요.');
+      } else if (role === '썰') {
+        vo = chat ? once([`근데 걔가 원래 아무거나 안 쓰거든. 그래서 더 궁금했어.`, `처음엔 그냥 그런가 보다 했는데, 직접 써보니까 알겠더라.`]) : '처음엔 반신반의했는데 써보니 알겠더라고요.';
+      } else if (/등장$|^\d+위$|^STEP \d+$|^꺼내기|^선물 \d+$/.test(role)) {
+        const first = !c._seen; const n = full(p);
+        if (/위$/.test(role)) vo = chat ? `${role}는 ${n}.` : `${role}는 ${n}예요.`.replace(/([^이])예요$/, '$1예요');
+        else if (/^STEP/.test(role)) vo = chat ? `${role.replace('STEP ', '')}번째는 ${n}.` : `${role.replace('STEP ', '')}번째는 ${n}이에요.`;
+        else if (/^\d+ 등장$/.test(role) && +role[0] > 1) vo = chat ? once([`그리고 이것도 진짜 좋아, ${n}.`, `다음은 ${n}.`, `이건 ${n}인데,`]) : `다음은 ${n}이에요.`;
+        else vo = chat ? once([`그게 바로 이거, ${n}.`, `바로 이 ${n}.`, `이거야, ${n}.`]) : `바로 ${n}이에요.`;
+        if (!chat) vo = vo.replace(/([가-힣])이에요\.$/, (a, b) => (((b.charCodeAt(0) - 0xac00) % 28) ? b + '이에요.' : b + '예요.'));
+        if (ci === 1 && v.SRCMODE === 'person' && chat) vo = `걔 파우치에서 맨날 나오는 게 바로 ${n}.`;
+      } else if (/^컬러|발색/.test(role)) {
+        const cw = mood || color;
+        vo = chat ? (cw ? once([`색이 딱 ${cw} 느낌인데, 발라보면 얼굴이 확 살아.`, `${ira(cw)} 진짜 아무 날이나 발라도 돼.`, `봐봐, 이 ${cw} 컬러. 실물이 더 예뻐.`]) : once(['발색 봐봐, 한 번만 쓱 했는데 이 정도야.', '색 진짜 예쁘지. 실물이 더 예뻐.']))
+          : (cw ? `${cw} 컬러라 데일리로 쓰기 좋아요.` : '한 번만 발라도 발색이 선명해요.');
+      } else if (/^제형/.test(role)) {
+        vo = chat ? (tex ? once([`제형은 ${tex}인데, 바르면 쫀쫀하게 착 붙어.`, `${tex} 제형이라 바를 때 하나도 안 뻑뻑해.`, `텍스처 봐봐, ${iya(tex)}. 이게 진짜 편해.`]) : once(['제형 봐봐, 바를 때 완전 부드러워.', '텍스처가 진짜 가볍게 발려.']))
+          : (tex ? `${tex} 제형이라 부드럽게 발려요.` : '제형이 가볍게 발려요.');
+      } else if (/^성분/.test(role)) {
+        vo = ingr ? (chat ? once([`성분 보면 ${ingr} 들어있어서 그런지 예민할 때 써도 괜찮았어.`, `${ig(ingr)} 들어있거든. 그래서 쓰고 나면 편안해.`]) : `${ig(ingr)} 들어 있어서 순하게 쓰기 좋아요.`) : null;
+      } else if (/바르기$|^사용 \d/.test(role)) {
+        vo = chat ? once({ lip: ['한 번 쓱 바르고 음파음파 하면 끝이야.', '바를 땐 가운데만 콕 찍고 펴주면 돼.'], cheek: ['손가락에 살짝 묻혀서 볼에 톡톡.', '퍼프로 두세 번만 두드리면 돼.'], eye: ['눈두덩에 한 번만 쓸어줘도 돼.', '뿌리부터 지그재그로 올려주면 끝.'], base: ['퍼프로 톡톡 두드리기만 하면 돼.', '얇게 한 번만 올려도 커버가 돼.'], skin: ['세안하고 바로 두세 방울 톡톡.', '손바닥에 덜어서 얼굴 감싸듯이 발라주면 돼.'] }[g] || ['그냥 이렇게 쓰면 돼, 진짜 쉬워.'])
+          : ({ lip: '입술 가운데에 바르고 펴 주면 돼요.', base: '퍼프로 얇게 두드려 주세요.', skin: '세안 후 두세 방울 펴 발라 주세요.' }[g] || '이렇게 쓰시면 돼요.');
+      } else if (/^내 후기/.test(role)) {
+        const ex = list(p.exp), k = expIdx[pi] = (expIdx[pi] || 0); expIdx[pi]++;
+        const e = ex[k];
+        if (e) vo = chat ? (k === 0 ? once([`근데 진짜 놀란 건, ${toChat(e)}`, `내가 써보니까 ${toChat(e)}`, `솔직히 ${toChat(e)}. 이게 제일 좋았어.`]) : `그리고 ${toChat(e)}`) : (k === 0 ? `직접 써보니 ${toPolite(e)}` : `그리고 ${toPolite(e)}`);
+        else vo = chat ? `${sit()} ${FEEL[g]} 상태가 그대로야.` : `${sit()} ${FEEL[g]} 상태가 그대로예요.`;
+        vo = vo.replace(/\s+/g, ' ');
+      } else if (/^꿀팁/.test(role)) {
+        vo = p.tip ? (chat ? `아 그리고 꿀팁 하나, ${toChat(p.tip)}` : `꿀팁 하나 드리면, ${toPolite(p.tip)}`) : null;
+      } else if (/단점/.test(role)) {
+        vo = p.con ? (chat ? `대신 솔직히 말하면 ${toChat(p.con)}. 이건 알고 사.` : `다만 ${toPolite(p.con)}`) : null;
+      } else if (/비교|나란히/.test(role)) {
+        vo = chat ? once(['바른 쪽이랑 안 바른 쪽 봐봐. 차이 나지?', '한쪽만 발라봤는데, 이거 봐. 완전 다르지?']) : '바른 쪽과 안 바른 쪽, 차이가 보이시죠?';
+      } else if (role === '적용샷') {
+        vo = chat ? once(['얼굴에 올리면 이런 느낌이야.', '거울 보면 기분 좋아지는 느낌, 알지?']) : '얼굴에 올리면 이런 느낌이에요.';
+      } else if (/^결과|^완성|애프터/.test(role)) {
+        vo = chat ? once([`다 바르면 이렇게 돼. 나 이 느낌 너무 좋아.`, `이게 끝이야. 진짜 자연스럽지?`, `${sit()} 이 상태 그대로야.`]) : '완성하면 이런 느낌이에요.';
+      } else if (role === '가격') {
+        const pr = won(p.sale) || won(p.price);
+        if (pr) vo = chat ? once([`근데 이게 ${iya(pr)}. 이 가격이면 그냥 사야지.`, `가격은 ${pr}. 솔직히 이 가격에 이 정도면 대박이지.`, `이게 ${pr}밖에 안 해. 나 처음에 잘못 본 줄 알았어.`]) + (p.where ? ` ${p.where}에 있어.` : '') : `가격은 ${pr}${bat(pr) ? '이에요' : '예요'}.${p.where ? ` ${p.where}에서 살 수 있어요.` : ''}`;
+      } else if (role === '추천 대상') {
+        const fw = p.forWho || (v.SKIN ? v.SKIN : '') || v.TGT;
+        vo = fw ? (chat ? once([`${josa(fw, '이라면')} 이건 진짜 한 번 써봐.`, `특히 ${josa(fw, '이라면')} 무조건이야.`]) : `${josa(fw, '이라면')} 꼭 써 보세요.`) : (chat ? '나처럼 귀찮은 거 싫은 사람한테 딱이야.' : '간편한 걸 찾는 분께 추천해요.');
+      } else if (role === 'B컷') {
+        vo = chat ? once(['패키지도 예뻐서 들고 다니기 좋아.', '파우치에 쏙 들어가는 사이즈야.']) : '패키지도 예뻐서 들고 다니기 좋아요.';
+      } else if (role === '꿀조합') {
+        const pw = (c.vo || '').match(/[가-힣A-Za-z ]+(?=이랑|랑|과|와)/);
+        vo = null;
+      } else if (role === '댓글 유도') {
+        const kw = ((c.vo || '').match(/댓글에\s*['‘"]?([^'’"\s]+?)['’"]?\s*(?:이라고|라고)/) || [])[1] || '정보';
+        vo = chat ? once([`궁금하면 댓글에 '${kw}'라고 남겨줘. 바로 보내줄게.`, `정보 필요한 사람은 댓글에 '${kw}' 한 마디만 남겨줘.`]) : `궁금하신 분은 댓글에 '${kw}'라고 남겨 주세요. 바로 보내 드릴게요.`;
+      } else if (role === '마무리') {
+        vo = chat ? once(['저장해뒀다가 올영 갈 때 꺼내봐.', '이거 진짜 나만 알고 싶었던 거야. 저장해둬.', '궁금한 거 있으면 댓글로 물어봐.']) : '저장해 두셨다가 쇼핑할 때 꺼내 보세요.';
+      }
+      if (vo) c.vo = vo.replace(/\s+/g, ' ').replace(/\s+([.,!?])/g, '$1').replace(/([가-힣a-zA-Z0-9])$/, '$1.');
+      else if (c.vo) c.vo = chat ? c.vo.replace(/진심 개놀람\.?/g, used.has('개놀람') ? '' : (used.add('개놀람'), '진심 개놀람.')).trim() : c.vo;
+      if (c.vo) c.line = c.vo;
+    });
+    // 빈 말이 된 컷 정리
+    return cuts;
+  }
+  const josa = G.josa;
+  G.buildCuts = function (type, v, ps, len, opts) { return naturalize(orig.apply(this, arguments), v, ps || []); };
+  G.naturalize = naturalize;
+})();
 
 /* ===== 저장소 · 폰트 · 미디어 · 렌더러 · 오디오 ===== */
 const W = 720, H = 1280;
@@ -2061,9 +2197,10 @@ async function speechToFields(p, text) {
     } catch (e) { }
   }
   // AI 없을 때: 문장 단위로 대충 나누기
-  text.split(/(?<=[.!?。])\s+|\s*(?:그리고|근데)\s+/).map(s => s.trim()).filter(Boolean).forEach(s => {
-    if (/아쉬|단점|별로|불편/.test(s)) p.con = s.replace(/^(아쉬운 점은|단점은)\s*/, '');
-    else if (/팁|하면 좋|꿀팁/.test(s)) p.tip = s.replace(/^(꿀팁은|팁은)\s*/, '');
+  text.replace(/\s*(?:그리고|근데|또)?\s*(아쉬운 (?:건|점은?)|단점은?|꿀팁은?|팁은?|가격은?)\s*/g, '. $1 ').split(/(?<=[.!?。])\s+|(?<=[요다죠])\s+|\s*(?:그리고|근데|또)\s+/).map(s => s.trim()).filter(s => s.length > 1).forEach(s => {
+    if (/^가격/.test(s)) { const m = s.match(/(\d[\d,]*)\s*(만\s*)?원/); if (m) p.price = m[2] ? String(parseInt(m[1]) * 10000) : m[1].replace(/,/g, ''); return; }
+    if (/아쉬|단점|별로|불편/.test(s)) p.con = s.replace(/^(아쉬운 (?:건|점은?)|단점은?)\s*/, '');
+    else if (/^(꿀팁|팁)|하면 좋/.test(s)) p.tip = s.replace(/^(꿀팁은?|팁은?)\s*/, '');
     else { const m = s.match(/(\d[\d,]*)\s*(원|만\s*원)/); if (m && !p.price) p.price = m[2].includes('만') ? String(parseInt(m[1]) * 10000) : m[1].replace(/,/g, ''); p.exp = [p.exp, s].filter(Boolean).join(', '); }
   });
 }
@@ -2074,33 +2211,59 @@ const Mic = {
   async dict() { if (this._d !== undefined) return this._d; this._d = (window.claude && claude.use) ? await Promise.resolve(claude.use('dictation')).catch(() => null) : null; return this._d; },
   SR: () => window.SpeechRecognition || window.webkitSpeechRecognition
 };
-// 버튼 하나: 누르면 듣고, 다시 누르면 멈춤. onText(최종 문장)
-function micBtn(onText, label = '🎤') {
-  let on = false, rec = null, d = null, buf = '';
+// 버튼 하나: 누르면 듣고, 다시 누르면 멈춤. onText(최종 문장), onLive(듣는 중 글자)
+function micBtn(onText, label = '🎤', onLive) {
+  let on = false, rec = null, d = null, done = '', live = '', stopAsked = false, restarts = 0;
   const b = h('button', { class: 'micbtn', type: 'button', 'aria-label': '말로 입력' }, label);
   Mic.dict().then(x => d = x);
-  const done = () => { on = false; b.classList.remove('on'); b.textContent = label; if (buf.trim()) onText(buf.trim()); buf = ''; };
+  const setUI = st => { b.classList.toggle('on', st); b.textContent = st ? '■ 멈추기' : label; };
+  const finish = () => {
+    on = false; setUI(false);
+    const t = (done + ' ' + live).replace(/\s+/g, ' ').trim(); done = ''; live = '';
+    if (onLive) onLive('');
+    if (t) onText(t); else toast('말소리가 안 들렸어요. 폰 가까이에서 다시 말해 주세요', 2600);
+  };
+  const startSR = () => {
+    const SR = Mic.SR();
+    rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = !/iPhone|iPad|iPod/.test(navigator.userAgent); rec.maxAlternatives = 1;
+    rec.onresult = e => {
+      let fin = '', tmp = '';
+      for (let i = 0; i < e.results.length; i++) { const r = e.results[i]; if (r.isFinal) fin += r[0].transcript + ' '; else tmp += r[0].transcript; }
+      live = (fin + tmp).trim(); if (onLive) onLive((done + ' ' + live).trim());
+    };
+    rec.onerror = e => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { stopAsked = true; toast('마이크·음성 인식이 꺼져 있어요. 설정 → Safari(또는 Siri)에서 마이크와 받아쓰기를 켜주세요. 안 되면 키보드의 🎤를 눌러 말해도 돼요', 5000); }
+      else if (e.error === 'network') { stopAsked = true; toast('음성 인식은 인터넷이 필요해요', 2600); }
+    };
+    rec.onend = () => {
+      done = (done + ' ' + live).trim(); live = '';
+      // iPhone은 잠깐 멈추면 끝나버려서, 멈추기 누를 때까지 다시 시작
+      if (on && !stopAsked && restarts < 30) { restarts++; try { rec.start(); return; } catch (e) { } }
+      finish();
+    };
+    try { rec.start(); on = true; stopAsked = false; restarts = 0; setUI(true); } catch (e) { toast('키보드의 🎤 버튼을 눌러 말해도 돼요'); }
+  };
   b.onclick = () => {
-    if (on) { if (rec) rec.stop(); if (d) d.stop().catch(() => { }); return; }
+    if (on) { stopAsked = true; if (rec) try { rec.stop(); } catch (e) { finish(); } if (d) d.stop().catch(() => { }); return; }
     if (d) {
-      on = true; b.classList.add('on'); b.textContent = '■ 듣는 중';
-      d.onFinal(({ text }) => { buf += ' ' + text; });
-      d.onState(({ state }) => { if (state === 'idle' && on) done(); });
-      d.start().catch(e => { on = false; b.classList.remove('on'); b.textContent = label; if (e && e.code === 'not_granted') Mic._d = null; toast('마이크를 쓸 수 없어요. 키보드의 🎤를 눌러 말해도 돼요', 3000); });
+      on = true; setUI(true); done = ''; live = '';
+      d.onPartial(({ text }) => { live = text; if (onLive) onLive((done + ' ' + live).trim()); });
+      d.onFinal(({ text }) => { done = (done + ' ' + text).trim(); live = ''; if (onLive) onLive(done); });
+      d.onState(({ state }) => { if (state === 'idle' && on) finish(); });
+      d.start().catch(e => { on = false; setUI(false); Mic._d = d = null; if (Mic.SR()) startSR(); else toast('키보드의 🎤 버튼을 눌러 말해도 돼요', 3000); });
       return;
     }
-    const SR = Mic.SR();
-    if (!SR) { toast('키보드의 🎤 버튼을 눌러 말하면 글자로 바뀌어요', 3000); return; }
-    rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = false; rec.continuous = true;
-    rec.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) if (e.results[i].isFinal) buf += ' ' + e.results[i][0].transcript; };
-    rec.onerror = e => { if (e.error === 'not-allowed') toast('마이크 권한을 허용해 주세요'); };
-    rec.onend = done;
-    try { rec.start(); on = true; b.classList.add('on'); b.textContent = '■ 듣는 중'; } catch (e) { toast('키보드의 🎤 버튼을 눌러 말해도 돼요'); }
+    if (!Mic.SR()) { toast('이 브라우저는 음성 인식이 안 돼요. 키보드의 🎤 버튼을 눌러 말하면 글자로 바뀌어요', 3500); return; }
+    startSR();
   };
   return b;
 }
 // 입력칸 + 마이크
-function withMic(el, onText) { return h('div', { class: 'micwrap' }, el, micBtn(t => { el.value = (el.value ? el.value.replace(/\s*$/, ', ') : '') + t; el.dispatchEvent(new Event('input')); onText && onText(t); })); }
+function withMic(el, onText) {
+  let base = null;
+  return h('div', { class: 'micwrap' }, el, micBtn(t => { const pre = base != null ? base : el.value; base = null; el.value = (pre ? pre.replace(/[,\s]*$/, ', ') : '') + t; el.dispatchEvent(new Event('input')); onText && onText(t); }, '🎤',
+    live => { if (base == null) base = el.value; el.value = live ? (base ? base.replace(/[,\s]*$/, ', ') : '') + live : base; }));
+}
 
 // AI 설정 (설치 앱용 키)
 function aiKeySheet(after) {
@@ -2354,7 +2517,6 @@ function prodCard(p, i) {
     h('summary', null, p.aiFilled ? '제품 정보 (자동) · 수정' : '제품 정보 · 수정'),
     h('div', { style: { marginTop: '10px' } },
       h('div', { class: 'row' },
-        h('select', { class: 'inp', onchange: e => { p.cat = e.target.value; catDefaults(p); keepScroll(); } }, Object.keys(G.CATEGORIES).map(c => h('option', { value: c, selected: p.cat === c }, c))),
         inp(p.price, v => p.price = v, { inputmode: 'numeric', placeholder: '가격' }),
         inp(p.where, v => p.where = v, { placeholder: '구매처' })),
       h('div', { class: 'row', style: { marginTop: '8px' } }, inp(p.shade, v => p.shade = v, { placeholder: '호수·컬러' }), inp(p.sale, v => p.sale = v, { inputmode: 'numeric', placeholder: '할인가' })),
@@ -2370,13 +2532,14 @@ function prodCard(p, i) {
       h('div', { style: { flex: 1, display: 'grid', gap: '6px' } },
         h('div', { class: 'plabel' }, App.P.type === 'vs' ? ['제품 A', '제품 B'][i] || `제품 ${i + 1}` : `제품 ${i + 1}`),
         inp(p.brand, v => p.brand = v, { placeholder: '브랜드' }),
-        inp(p.name, v => p.name = v, { placeholder: '제품명' }))),
+        inp(p.name, v => p.name = v, { placeholder: '제품명' }),
+        h('select', { class: 'inp catsel', onchange: e => { p.cat = e.target.value; catDefaults(p); keepScroll(); } }, Object.keys(G.CATEGORIES).map(c => h('option', { value: c, selected: p.cat === c }, '종류: ' + c))))),
     !p.aiFilled && App.aiOK ? h('button', { class: 'btn sm aibtn', disabled: busy, onclick: () => photoFill(p) }, busy ? '찾는 중…' : '📷 사진 찍으면 정보 자동으로 채우기') : null,
     p.summary ? h('div', { class: 'summary' }, '📦 ', h('span', { text: p.summary })) : null,
     info,
     h('div', { class: 'mystory' },
       h('div', { class: 'dtitle' }, '💬 내 이야기'),
-      (() => { const b = micBtn(async t => { toast('정리하는 중…', 1500); await speechToFields(p, t); saveP(); keepScroll(); toast('말한 내용을 칸에 나눠 넣었어요'); }, '🎤 말로 한번에 이야기하기'); b.classList.add('voicebig'); return b; })(),
+      (() => { const lv = h('div', { class: 'livebox' }); const b = micBtn(async t => { lv.textContent = ''; toast('정리하는 중…', 1500); await speechToFields(p, t); saveP(); keepScroll(); toast('말한 내용을 칸에 나눠 넣었어요'); }, '🎤 말로 한번에 이야기하기', t => { lv.textContent = t ? '🎙 ' + t : ''; }); b.classList.add('voicebig'); return h('div', null, b, lv); })(),
       withMic(expTa),
       h('div', { class: 'chips mini' }, D.exp.map(t => h('button', { class: 'chip', onclick: () => { p.exp = (p.exp ? p.exp.replace(/\s*$/, '') + ', ' : '') + t; keepScroll(); } }, '+ ' + t))),
       h('details', { class: 'more', open: !!p.con }, h('summary', null, '아쉬운 점 (선택)'),
@@ -2410,7 +2573,10 @@ function formStep3(page) {
     field({ person: '누구 추천인가요?', store: '어디서 봤나요?', data: '어떤 순위·기록인가요?' }[S.mode], inp(S.who, v => S.who = v, { placeholder: { person: '예: 승무원 조카', store: '예: 홍대 올영', data: '예: 올영 립 판매순위 TOP3' }[S.mode] })),
     h('div', { class: 'chips mini' }, (G.SOURCE_PRESETS[S.mode] || []).map(x => h('button', { class: 'chip' + (S.who === x ? ' on' : ''), onclick: () => { S.who = x; keepScroll(); } }, x))));
   app(page, sec, h('div', { class: 'sec' }, h('h2', null, '타깃'),
-    field('', chipGroup(G.TARGET_PRESETS, F.target, v => { F.target = v; keepScroll(); }, { toggle: true })),
+    (() => { const cur = (F.target || '').split('·').filter(Boolean); const all = [...new Set([...G.TARGET_PRESETS, ...cur])];
+      return h('div', null, h('div', { class: 'chips' }, all.map(t => h('button', { class: 'chip' + (cur.includes(t) ? ' on' : ''), onclick: () => { const n = cur.includes(t) ? cur.filter(x => x !== t) : [...cur, t]; F.target = n.join('·'); keepScroll(); } }, t))),
+        h('div', { class: 'row', style: { marginTop: '8px' } }, (() => { const i = inp('', () => { }, { placeholder: '직접 추가 (예: 신혼부부)' }); i.onkeydown = e => { if (e.key === 'Enter' && i.value.trim()) { F.target = [...cur, i.value.trim()].join('·'); keepScroll(); } }; return h('div', { style: { flex: 1, display: 'flex', gap: '6px' } }, i, h('button', { class: 'btn sm', style: { flex: 'none', width: 'auto' }, onclick: () => { if (i.value.trim()) { F.target = [...cur, i.value.trim()].join('·'); keepScroll(); } } }, '추가')); })()),
+        h('p', { class: 'kbd', style: { margin: '6px 0 0' } }, '여러 개 고를 수 있어요')); })(),
 ),
     h('div', { class: 'sec' },
       field('광고 표기', seg([['own', '내돈내산'], ['gift', '제품제공'], ['ad', '광고'], ['none', '없음']], D.mode, v => { D.mode = v; keepScroll(); })),
@@ -2957,8 +3123,10 @@ function renderExport() {
       field('DM 답장', h('pre', { class: 'pre', text: kit.dm })),
       h('button', { class: 'btn sm', onclick: () => copyText(kit.dm) }, 'DM 답장 복사')));
   }
-  app(page, h('details', { class: 'sec more' }, h('summary', null, '🎙 음성 대본'), h('pre', { class: 'pre', text: fullScript('vo') }),
-    h('button', { class: 'btn sm', onclick: () => copyText(fullScript('vo')) }, '복사')));
+  app(page, h('details', { class: 'sec more' }, h('summary', null, '🎙 음성 대본 (캡컷용)'), h('pre', { class: 'pre', text: capcutScript(P) }),
+    h('p', { class: 'kbd', style: { lineHeight: 1.6 } }, '캡컷 → 텍스트 → 텍스트 음성 변환에 붙여넣어요. 【 】 부분만 다른 목소리로 바꾸면 돼요.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: () => copyText(capcutScript(P).replace(/[【】]/g, '')) }, '전체 복사'),
+      h('button', { class: 'btn sm ghost', onclick: () => copyText(capcutScript(P)) }, '【강조】 표시째 복사'))));
   app(page, h('details', { class: 'sec more' }, h('summary', null, '🖼 섬네일'),
     h('button', { class: 'btn ghost', onclick: async () => { const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; await pl.loadImages(); await renderCover(c, P, pl.imgs); c.toBlob(b => saveFile(b, `${(App.settings.handle || 'cover').replace('@', '')}_cover.png`), 'image/png'); } }, '섬네일 저장')));
   const D = P.form.disc, items = [];
@@ -3149,7 +3317,23 @@ const EMPH_VOICES = [
   { id: 'wow', name: '😮 깜놀 언니', desc: '여자 · 감탄', vid: 'FGY2WhTYpPnrIDTdsKH5', set: { stability: 0.15, style: 0.9, speed: 1.1 } },
   { id: 'deep', name: '🗣 웅장 저음', desc: '예능 자막 느낌', vid: 'JBFqnCBsd6RMkjVDRZzb', set: { stability: 0.4, style: 0.6, speed: 0.95 } }
 ];
-const EMPH_RE = /(대박\S*|와우\S*|우와\S*|wow\S*|헐\S*|미쳤\S*|미친\S*|진심\S*|개놀람\S*|완전\S*|강추\S*|짱\S*|무조건\S*|레전드\S*|역대급\S*|찐템\S*|꼭\S*|[^\s]*!{2,}|[^\s]*~{2,}|[^\s]*\?!)/i;
+const DEV = { bright: [1.15, 1.06], cute: [1.4, 1.1], calm: [1.0, 0.95], asmr: [0.85, 0.85, 0.6], male: [0.65, 1.0], hype: [0.6, 1.2], wow: [1.6, 1.12], deep: [0.5, 0.9] };
+let devBusy = false;
+function koVoices() { return (window.speechSynthesis ? speechSynthesis.getVoices() : []).filter(x => /^ko/i.test(x.lang)); }
+function devUtter(text, id) {
+  const [pitch, rate, vol] = DEV[id] || [1, 1.05];
+  const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.pitch = pitch; u.rate = rate; u.volume = vol || 1;
+  const vs = koVoices(); const male = vs.find(x => /minsu|남|male|jinho|seoyeon/i.test(x.name) && !/yuna|female/i.test(x.name));
+  u.voice = (['male', 'hype', 'deep'].includes(id) && male) || vs[0] || null; return u;
+}
+// 폰 기본 목소리로 미리듣기 (무료 · 영상엔 안 들어감). segs: [{t, id}]
+function devSay(segs) {
+  if (!window.speechSynthesis) { toast('이 기기는 미리듣기가 안 돼요'); return; }
+  speechSynthesis.cancel();
+  if (devBusy) { devBusy = false; return; }
+  devBusy = true; segs.forEach((s, i) => { const u = devUtter(s.t, s.id); if (i === segs.length - 1) u.onend = () => devBusy = false; speechSynthesis.speak(u); });
+}
+const EMPH_RE = /(대박\S*|진짜\S*|와우\S*|우와\S*|wow\S*|헐\S*|미쳤\S*|미친\S*|진심\S*|개놀람\S*|완전\S*|강추\S*|짱\S*|무조건\S*|레전드\S*|역대급\S*|찐템\S*|꼭\S*|[^\s]*!{2,}|[^\s]*~{2,}|[^\s]*\?!)/i;
 function vfx(P) { if (!P.vfx) P.vfx = { main: 'bright', emph: 'hype', emphOn: true, customMain: '', customMainName: '' }; return P.vfx; }
 function voSig(c) { const P = App.P, F = P ? vfx(P) : {}; return (c.vo || '') + '|' + (F.emphOn ? (c.emph || []).join(',') : '') + '|' + (F.main || '') + (F.customMain || '') + '|' + (F.emphOn ? F.emph : '') + '|' + elCfg().model; }
 const toks = vo => (vo || '').split(/\s+/).filter(Boolean);
@@ -3212,6 +3396,11 @@ async function generateVoices(P, onProg) {
   fitCutsToVoice(P);
   saveP(true);
 }
+function capcutScript(P) {
+  const F = vfx(P), out = [];
+  P.cuts.forEach((c, i) => { if (!(c.vo || '').trim()) return; out.push(segmentsOf(c, F.emphOn).map(s => s.e ? `【${s.t}】` : s.t).join(' ')); });
+  return out.join('\n');
+}
 async function previewVoice(v, text) {
   try { const blob = await elSay(text, v); const a = new Audio(URL.createObjectURL(blob)); a.play(); }
   catch (e) { toast(e.message, 3000); }
@@ -3225,9 +3414,9 @@ function renderVoice() {
   const blocked = inClaude();
   const hasKey = !!E.key;
   const sample = (P.cuts.find(c => c.vo) || {}).vo || '안녕하세요';
-  const vcard = (v, on, pick) => h('button', { class: 'vcard' + (on ? ' on' : ''), onclick: pick }, h('b', null, v.name), h('span', null, v.desc),
-    hasKey && !blocked ? h('i', { class: 'play', onclick: e => { e.stopPropagation(); previewVoice(v, v.emph ? '대박!!' : sample.slice(0, 40)); } }, '▶') : null);
-  if (blocked) app(page, h('div', { class: 'note' }, 'Claude 앱 안에서는 AI 음성을 만들 수 없어요. 홈 화면에 설치한 앱에서 해주세요.'));
+  const say = (v, txt) => { if (hasKey && !blocked) previewVoice(v, txt); else { devBusy = false; devSay([{ t: txt, id: v.id }]); } };
+  const vcard = (v, on, pick) => h('button', { class: 'vcard' + (on ? ' on' : ''), onclick: () => { pick(); say(v, v.emph ? '와 대박! 진짜 미쳤다!' : sample.slice(0, 50)); } }, h('b', null, v.name), h('span', null, v.desc), h('i', { class: 'play' }, '▶'));
+  app(page, h('p', { class: 'kbd', style: { margin: '0 0 10px', lineHeight: 1.5 } }, hasKey && !blocked ? '누르면 미리 들어볼 수 있어요' : '누르면 미리 들어볼 수 있어요 (폰 기본 목소리). 영상엔 완성 화면의 대본을 캡컷 TTS에 붙여넣어요.'));
   app(page, h('div', { class: 'sec' }, h('h2', null, '목소리'),
     h('div', { class: 'vgrid' }, VOICES.map(v => vcard(v, !F.customMain && F.main === v.id, () => { F.main = v.id; F.customMain = ''; saveP(); keepScroll(); }))),
     F.customMain ? h('div', { class: 'kbd', style: { marginTop: '8px' } }, '내 목소리: ' + F.customMainName) : null));
@@ -3245,11 +3434,11 @@ function renderVoice() {
     const done = c.voKey && c.voFor === voSig(c);
     app(list, h('div', { class: 'vorow' }, h('span', { class: 'no' }, i + 1),
       h('div', { class: 'words' }, toks(c.vo).map(t => h('button', { class: 'w' + (F.emphOn && set.has(t) ? ' e' : ''), onclick: () => { if (!F.emphOn) return; c.emph = set.has(t) ? [...set].filter(x => x !== t) : [...set, t]; saveP(); keepScroll(); } }, t))),
-      done ? h('button', { class: 'iconbtn ok', onclick: async () => { const b = await AudioEng.decode(c.voKey); if (b) AudioEng.play(b, AudioEng.ensure().currentTime + 0.05, 0, null, 1); } }, '▶') : null));
+      h('button', { class: 'iconbtn ok', onclick: async () => { if (done) { const b = await AudioEng.decode(c.voKey); if (b) AudioEng.play(b, AudioEng.ensure().currentTime + 0.05, 0, null, 1); return; } devBusy = false; devSay(segmentsOf(c, F.emphOn).map(sg => ({ t: sg.t, id: sg.e ? F.emph : (F.customMain ? 'bright' : F.main) }))); } }, '▶')));
   });
   app(page, list);
   // 키 · 설정
-  app(page, h('details', { class: 'sec more', open: !hasKey && !blocked }, h('summary', null, hasKey ? 'ElevenLabs 설정' : '🔑 ElevenLabs 키 넣기 (처음 한 번)'),
+  app(page, h('details', { class: 'sec more' }, h('summary', null, 'ElevenLabs로 영상에 바로 넣기 (유료)'),
     h('div', { style: { marginTop: '10px' } },
       field('API 키 (이 폰에만 저장)', inp(E.key, v => { E.key = v.trim(); saveSettings(); }, { type: 'password', placeholder: 'sk_…', autocomplete: 'off', onchange: () => keepScroll() })),
       h('p', { class: 'kbd', style: { lineHeight: 1.6 } }, 'elevenlabs.io 가입 → Developers → API Keys. 무료는 상업 이용 불가라 광고 영상엔 유료 플랜을 쓰세요.'),
@@ -3259,13 +3448,15 @@ function renderVoice() {
       h('button', { class: 'btn sm ghost', style: { marginTop: '8px' }, onclick: () => voiceSheet(() => keepScroll()) }, '음성 파일 직접 넣기'))));
   const prog = h('p', { class: 'kbd center' });
   const st = voStatus(P);
-  const goBtn = h('button', { class: 'btn pink', disabled: blocked || !hasKey, onclick: async () => {
+  const goBtn = h('button', { class: 'btn pink', onclick: async () => {
     goBtn.disabled = true;
     try { await generateVoices(P, (n, t) => { prog.textContent = `목소리 만드는 중 ${n}/${t}`; }); toast('AI 음성 완성 ✅'); go('export'); }
     catch (e) { prog.textContent = '⚠️ ' + e.message; goBtn.disabled = false; }
-  } }, st.total && st.done === st.total ? '완성 →' : '🎙 음성 입히고 완성 →');
+  } }, st.total && st.done === st.total ? '완성 →' : '🎙 음성 넣고 다음');
   app(page, prog);
-  app(r, page, h('div', { class: 'bottombar' }, h('button', { class: 'btn ghost', style: { flex: '0 0 32%' }, onclick: () => go('export') }, '건너뛰기'), goBtn));
+  app(r, page, h('div', { class: 'bottombar' }, hasKey && !blocked
+    ? [h('button', { class: 'btn ghost', style: { flex: '0 0 32%' }, onclick: () => { speechSynthesis && speechSynthesis.cancel(); go('export'); } }, '다음 →'), goBtn]
+    : h('button', { class: 'btn pink', onclick: () => { if (window.speechSynthesis) speechSynthesis.cancel(); saveP(true); go('export'); } }, '다음 →')));
 }
 
 </script></body></html>
